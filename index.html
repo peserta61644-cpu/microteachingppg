@@ -1,0 +1,2158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Interaktif: Model Atom Bohr &amp; Uji Nyala NaCl — Farikhah Coretta, S.Pd</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Tipografi Utama */
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #fefce8 45%, #f5f3ff 100%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Animasi Nyala Api Realistis */
+        @keyframes flameFlicker {
+            0%, 100% { transform: scaleY(1) scaleX(1) skewX(0deg); opacity: 0.96; }
+            25% { transform: scaleY(1.07) scaleX(0.95) skewX(1.5deg); opacity: 1; }
+            50% { transform: scaleY(0.94) scaleX(1.04) skewX(-1.5deg); opacity: 0.92; }
+            75% { transform: scaleY(1.04) scaleX(0.98) skewX(1deg); opacity: 0.98; }
+        }
+        .flame-animate {
+            transform-origin: bottom center;
+            animation: flameFlicker 0.34s infinite ease-in-out;
+        }
+        .flame-path {
+            transition: fill 0.55s ease, filter 0.55s ease;
+        }
+
+        /* Animasi Kristal Garam Jatuh */
+        @keyframes saltFall {
+            0% { transform: translateY(-10px) scale(0.7) rotate(0deg); opacity: 0; }
+            15% { opacity: 1; }
+            85% { opacity: 1; }
+            100% { transform: translateY(130px) scale(1.15) rotate(160deg); opacity: 0; }
+        }
+        .salt-grain {
+            animation: saltFall 1.05s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+        }
+
+        /* Percikan Cahaya saat Garam Kena Api */
+        @keyframes sparkPop {
+            0% { transform: translate(0, 0) scale(0.4); opacity: 1; }
+            100% { transform: translate(var(--dx), var(--dy)) scale(1.2); opacity: 0; }
+        }
+        .spark-dot {
+            animation: sparkPop 0.75s ease-out forwards;
+        }
+
+        /* Animasi Elektron Bohr */
+        .electron-move {
+            transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        @keyframes unstableShake {
+            0%, 100% { transform: translate(0px, 0px); }
+            20% { transform: translate(-3px, 2px); }
+            40% { transform: translate(3px, -2px); }
+            60% { transform: translate(-2px, -3px); }
+            80% { transform: translate(2px, 3px); }
+        }
+        .vibrate-inner {
+            animation: unstableShake 0.14s infinite;
+        }
+
+        /* Animasi Gelombang Foton Cahaya */
+        @keyframes photonWave {
+            0% { stroke-dashoffset: 48; opacity: 0.4; }
+            50% { opacity: 1; }
+            100% { stroke-dashoffset: 0; opacity: 0.85; }
+        }
+        .photon-path {
+            stroke-dasharray: 12 6;
+            animation: photonWave 0.85s linear infinite;
+        }
+
+        /* Gaya Stepper Tab Aktif */
+        .step-nav-btn {
+            transition: all 0.25s ease;
+        }
+        .step-nav-btn.active {
+            background: #ffffff;
+            color: #0f172a;
+            box-shadow: 0 6px 20px -4px rgba(15, 23, 42, 0.22);
+            transform: translateY(-2px);
+        }
+
+        /* Kartu Interaktif & Hover */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(10px);
+        }
+        .hover-lift {
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 28px -10px rgba(15, 118, 110, 0.18);
+        }
+
+        /* Animasi Konfeti Perayaan */
+        @keyframes confettiDrop {
+            0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(380px) rotate(720deg); opacity: 0; }
+        }
+        .confetti-piece {
+            position: fixed;
+            top: -10px;
+            z-index: 60;
+            pointer-events: none;
+            animation: confettiDrop 2.4s ease-out forwards;
+        }
+
+        /* Transisi Panel */
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .step-section:not(.hidden) {
+            animation: fadeSlideUp 0.35s ease-out;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Toast Notifikasi (Pengganti alert()) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+    <!-- ========================================================== -->
+    <!-- HEADER UTAMA & NAVIGASI STEP-BY-STEP MICRO-TGT             -->
+    <!-- ========================================================== -->
+    <header class="bg-gradient-to-r from-indigo-700 via-teal-600 to-amber-500 text-white shadow-xl sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3.5 pb-2.5">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+                <!-- Judul & Identitas Materi -->
+                <div class="flex items-start gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center shrink-0 shadow-md mt-0.5">
+                        <i class="fa-solid fa-fire-flame-curved text-yellow-300 text-xl"></i>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                            <span class="bg-white/20 backdrop-blur-md border border-white/30 rounded-full px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-amber-100">
+                                KIMIA SMA • KELAS X (FASE E)
+                            </span>
+                            <span class="bg-slate-900/25 rounded-full px-2.5 py-0.5 text-[11px] font-semibold text-cyan-100">
+                                UbD • Micro-TGT • Terdiferensiasi
+                            </span>
+                        </div>
+                        <h1 class="text-lg sm:text-xl md:text-2xl font-extrabold tracking-tight leading-tight drop-shadow-sm">
+                            Model Atom Bohr &amp; Uji Nyala Garam Dapur (<span class="text-yellow-300">NaCl</span>)
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- Panel Penyusun + Timer 10 Menit + Suara -->
+                <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2.5">
+                    <!-- Timer Global 10 Menit (600 Detik) -->
+                    <div class="bg-slate-900/35 backdrop-blur-md border border-white/25 rounded-2xl px-3 py-1.5 flex items-center gap-2.5 shadow-sm">
+                        <div class="text-left">
+                            <div class="text-[10px] uppercase tracking-wider text-cyan-200 font-bold leading-none">Timer 10 Menit</div>
+                            <div id="global-timer-display" class="font-mono text-base font-extrabold text-yellow-300 leading-tight">10:00</div>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <button onclick="toggleGlobalTimer()" id="btn-global-timer" title="Mulai / Jeda Timer" class="w-7 h-7 rounded-lg bg-emerald-400 hover:bg-emerald-300 text-slate-900 flex items-center justify-center text-xs font-bold transition shadow">
+                                <i class="fa-solid fa-play"></i>
+                            </button>
+                            <button onclick="resetGlobalTimer()" title="Reset Timer" class="w-7 h-7 rounded-lg bg-white/20 hover:bg-white/30 text-white flex items-center justify-center text-xs transition">
+                                <i class="fa-solid fa-rotate-left"></i>
+                            </button>
+                            <button onclick="toggleSound()" id="btn-sound" title="Suara Efek On/Off" class="w-7 h-7 rounded-lg bg-white/20 hover:bg-white/30 text-yellow-200 flex items-center justify-center text-xs transition">
+                                <i class="fa-solid fa-volume-high"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Identitas Penyusun -->
+                    <div class="bg-white/20 backdrop-blur-md border border-white/30 rounded-2xl px-3.5 py-1.5 text-right shadow-sm">
+                        <div class="text-[10px] text-yellow-200 font-bold uppercase tracking-wider leading-none">Penyusun Modul</div>
+                        <div class="text-sm font-extrabold text-white flex items-center justify-end gap-1.5 mt-0.5">
+                            <i class="fa-solid fa-user-graduate text-yellow-300 text-xs"></i> Farikhah Coretta, S.Pd
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stepper Progress Bar -->
+            <div class="mt-3 pt-2 border-t border-white/20 overflow-x-auto pb-1">
+                <nav class="flex items-center gap-1.5 min-w-max" id="step-navigation" aria-label="Tahapan Pembelajaran">
+                    <button onclick="goToStep(0)" data-step="0" class="step-nav-btn active flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-white/15 hover:bg-white/25">
+                        <span class="w-6 h-6 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 text-white flex items-center justify-center text-[11px] shadow">0</span>
+                        <div class="text-left leading-tight">
+                            <div>Pendahuluan</div>
+                            <div class="text-[10px] opacity-75 font-semibold">00:00–00:45</div>
+                        </div>
+                    </button>
+                    <i class="fa-solid fa-chevron-right text-white/50 text-[10px]"></i>
+
+                    <button onclick="goToStep(1)" data-step="1" class="step-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-white/15 hover:bg-white/25">
+                        <span class="w-6 h-6 rounded-full bg-gradient-to-br from-orange-400 to-amber-500 text-white flex items-center justify-center text-[11px] shadow">1</span>
+                        <div class="text-left leading-tight">
+                            <div>Class Presentation</div>
+                            <div class="text-[10px] opacity-75 font-semibold">00:45–03:15</div>
+                        </div>
+                    </button>
+                    <i class="fa-solid fa-chevron-right text-white/50 text-[10px]"></i>
+
+                    <button onclick="goToStep(2)" data-step="2" class="step-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-white/15 hover:bg-white/25">
+                        <span class="w-6 h-6 rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 text-white flex items-center justify-center text-[11px] shadow">2</span>
+                        <div class="text-left leading-tight">
+                            <div>Teams (Mini-LKT)</div>
+                            <div class="text-[10px] opacity-75 font-semibold">03:15–04:45</div>
+                        </div>
+                    </button>
+                    <i class="fa-solid fa-chevron-right text-white/50 text-[10px]"></i>
+
+                    <button onclick="goToStep(3)" data-step="3" class="step-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-white/15 hover:bg-white/25">
+                        <span class="w-6 h-6 rounded-full bg-gradient-to-br from-fuchsia-500 to-pink-500 text-white flex items-center justify-center text-[11px] shadow">3</span>
+                        <div class="text-left leading-tight">
+                            <div>Games (Hint)</div>
+                            <div class="text-[10px] opacity-75 font-semibold">04:45–05:45</div>
+                        </div>
+                    </button>
+                    <i class="fa-solid fa-chevron-right text-white/50 text-[10px]"></i>
+
+                    <button onclick="goToStep(4)" data-step="4" class="step-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-white/15 hover:bg-white/25">
+                        <span class="w-6 h-6 rounded-full bg-gradient-to-br from-yellow-400 to-orange-500 text-slate-900 flex items-center justify-center text-[11px] shadow">4</span>
+                        <div class="text-left leading-tight">
+                            <div>Tournament &amp; Skor</div>
+                            <div class="text-[10px] opacity-75 font-semibold">05:45–08:30</div>
+                        </div>
+                    </button>
+                    <i class="fa-solid fa-chevron-right text-white/50 text-[10px]"></i>
+
+                    <button onclick="goToStep(5)" data-step="5" class="step-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-white/15 hover:bg-white/25">
+                        <span class="w-6 h-6 rounded-full bg-gradient-to-br from-cyan-400 to-blue-600 text-white flex items-center justify-center text-[11px] shadow">5</span>
+                        <div class="text-left leading-tight">
+                            <div>Refleksi &amp; Tugas IA</div>
+                            <div class="text-[10px] opacity-75 font-semibold">08:30–10:00</div>
+                        </div>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================================== -->
+    <!-- KONTEN UTAMA PER LANGKAH                                   -->
+    <!-- ========================================================== -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- ====================================================== -->
+        <!-- STEP 0: PENDAHULUAN & PENGKONDISIAN TIM (00:00-00:45)-->
+        <!-- ====================================================== -->
+        <section id="step-0" class="step-section space-y-6">
+            <!-- Hero Banner Pendahuluan -->
+            <div class="glass-card rounded-3xl shadow-xl border-2 border-indigo-200 overflow-hidden">
+                <div class="bg-gradient-to-r from-indigo-600 via-purple-600 to-fuchsia-600 px-6 py-4 flex flex-wrap items-center justify-between gap-2 text-white">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center font-extrabold">0</span>
+                        <div>
+                            <h2 class="text-base sm:text-lg font-extrabold leading-tight">Pendahuluan: Persiapan &amp; Pengkondisian Tim TGT</h2>
+                            <p class="text-xs text-indigo-100">Salam, tujuan pembelajaran, dan formasi 3 Tim Heterogen (Zero Transition Loss)</p>
+                        </div>
+                    </div>
+                    <span class="bg-white/25 border border-white/30 text-white text-xs font-bold px-3 py-1 rounded-full">
+                        <i class="fa-regular fa-clock mr-1"></i> 00:00 – 00:45 (45 detik)
+                    </span>
+                </div>
+
+                <div class="p-6 space-y-6">
+                    <!-- Fenomena Kontekstual & Pemahaman Bermakna -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                        <div class="lg:col-span-7 bg-gradient-to-br from-amber-50 to-orange-50 border-2 border-amber-200 rounded-2xl p-5 space-y-3">
+                            <div class="inline-flex items-center gap-2 bg-amber-500 text-slate-900 text-xs font-extrabold px-3 py-1 rounded-full">
+                                <i class="fa-solid fa-kitchen-set"></i> FENOMENA KONTEKSTUAL DI DAPUR
+                            </div>
+                            <h3 class="text-xl font-extrabold text-slate-900 leading-snug">
+                                Mengapa api kompor biru tiba-tiba menyala <span class="text-amber-600">kuning terang</span> saat terkena garam dapur (NaCl)?
+                            </h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                Hari ini kita akan membongkar rahasia di dalam atom <strong>Natrium (Na)</strong> menggunakan <strong>Model Atom Bohr</strong>, lalu membuktikan pemahaman kita melalui <strong>Turnamen Tangga Energi Bohr (TGT)</strong>!
+                            </p>
+                            <div class="bg-white/80 rounded-xl p-3.5 border border-amber-200 text-xs text-slate-700 leading-relaxed">
+                                <strong class="text-amber-800 block mb-1"><i class="fa-solid fa-gem mr-1"></i> Pemahaman Bermakna (UbD):</strong>
+                                Logam golongan IA memiliki warna nyala khas (seperti kuning terang ~589 nm pada Na). Warna ini muncul karena <strong>elektron (e⁻)</strong> melepaskan energi cahaya saat turun dari tingkat energi tinggi ke tingkat dasar, sedangkan <strong>proton (p⁺)</strong> tetap diam di inti atom. Setiap unsur memiliki celah energi (ΔE) berbeda sehingga warnanya pun berbeda.
+                            </div>
+                        </div>
+
+                        <!-- Tujuan Pembelajaran -->
+                        <div class="lg:col-span-5 bg-gradient-to-br from-teal-50 to-cyan-50 border-2 border-teal-200 rounded-2xl p-5 space-y-3">
+                            <div class="inline-flex items-center gap-2 bg-teal-600 text-white text-xs font-extrabold px-3 py-1 rounded-full">
+                                <i class="fa-solid fa-bullseye"></i> TUJUAN PEMBELAJARAN (TP)
+                            </div>
+                            <div class="space-y-3">
+                                <div class="bg-white rounded-xl p-3.5 border border-teal-200 shadow-sm">
+                                    <div class="flex items-center gap-2 mb-1">
+                                        <span class="bg-teal-600 text-white text-[11px] font-extrabold px-2 py-0.5 rounded-md">TP-1</span>
+                                        <span class="font-bold text-xs text-teal-900">4 Fase Eksitasi–Emisi Atom Na</span>
+                                    </div>
+                                    <p class="text-xs text-slate-600 leading-relaxed">
+                                        Mengurutkan 4 fase perpindahan elektron atom Na (<strong>diam → eksitasi → tidak stabil → emisi</strong>) dan menghubungkan turunnya elektron dengan pancaran cahaya kuning (~589 nm).
+                                    </p>
+                                </div>
+                                <div class="bg-white rounded-xl p-3.5 border border-sky-200 shadow-sm">
+                                    <div class="flex items-center gap-2 mb-1">
+                                        <span class="bg-sky-600 text-white text-[11px] font-extrabold px-2 py-0.5 rounded-md">TP-2</span>
+                                        <span class="font-bold text-xs text-sky-900">Peran Elektron (e⁻) vs Proton (p⁺)</span>
+                                    </div>
+                                    <p class="text-xs text-slate-600 leading-relaxed">
+                                        Menyimpulkan bahwa nyala kuning muncul akibat perpindahan <strong>elektron (e⁻)</strong>, sedangkan <strong>proton (p⁺)</strong> tetap diam di inti atom.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formasi 3 Tim Heterogen & Sistem Perwakilan Setara -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <div>
+                                <h3 class="font-extrabold text-slate-900 text-base flex items-center gap-2">
+                                    <i class="fa-solid fa-people-group text-indigo-600"></i> Formasi 3 Tim Heterogen &amp; Perwakilan Setara
+                                </h3>
+                                <p class="text-xs text-slate-600">Murid duduk dalam tim sebelum timer berjalan (tanpa pindah bangku) dan memegang nomor perwakilan masing-masing.</p>
+                            </div>
+                            <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-3 py-1 rounded-full">Ability-Matched Rounds</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                            <div class="bg-gradient-to-br from-yellow-100 to-amber-50 border-2 border-yellow-400 rounded-2xl p-4 hover-lift">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="font-extrabold text-amber-950 text-base"><i class="fa-solid fa-shield-halved text-amber-500 mr-1"></i> Tim A (Kuning)</span>
+                                    <span class="text-xs font-bold bg-yellow-400 text-slate-900 px-2.5 py-0.5 rounded-full">Na ~589 nm</span>
+                                </div>
+                                <div class="flex gap-1.5 text-[11px] font-bold">
+                                    <span class="flex-1 text-center bg-white py-1.5 rounded-lg border border-yellow-300 text-slate-700">#1 Dasar</span>
+                                    <span class="flex-1 text-center bg-white py-1.5 rounded-lg border border-yellow-300 text-slate-700">#2 Menengah</span>
+                                    <span class="flex-1 text-center bg-white py-1.5 rounded-lg border border-yellow-300 text-slate-700">#3 Lanjut</span>
+                                </div>
+                            </div>
+                            <div class="bg-gradient-to-br from-sky-100 to-blue-50 border-2 border-sky-400 rounded-2xl p-4 hover-lift">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="font-extrabold text-sky-950 text-base"><i class="fa-solid fa-shield-halved text-sky-500 mr-1"></i> Tim B (Biru)</span>
+                                    <span class="text-xs font-bold bg-sky-500 text-white px-2.5 py-0.5 rounded-full">Elektron e⁻</span>
+                                </div>
+                                <div class="flex gap-1.5 text-[11px] font-bold">
+                                    <span class="flex-1 text-center bg-white py-1.5 rounded-lg border border-sky-300 text-slate-700">#1 Dasar</span>
+                                    <span class="flex-1 text-center bg-white py-1.5 rounded-lg border border-sky-300 text-slate-700">#2 Menengah</span>
+                                    <span class="flex-1 text-center bg-white py-1.5 rounded-lg border border-sky-300 text-slate-700">#3 Lanjut</span>
+                                </div>
+                            </div>
+                            <div class="bg-gradient-to-br from-orange-100 to-rose-50 border-2 border-orange-400 rounded-2xl p-4 hover-lift">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="font-extrabold text-orange-950 text-base"><i class="fa-solid fa-shield-halved text-orange-500 mr-1"></i> Tim C (Oranye)</span>
+                                    <span class="text-xs font-bold bg-orange-500 text-white px-2.5 py-0.5 rounded-full">Energi ΔE</span>
+                                </div>
+                                <div class="flex gap-1.5 text-[11px] font-bold">
+                                    <span class="flex-1 text-center bg-white py-1.5 rounded-lg border border-orange-300 text-slate-700">#1 Dasar</span>
+                                    <span class="flex-1 text-center bg-white py-1.5 rounded-lg border border-orange-300 text-slate-700">#2 Menengah</span>
+                                    <span class="flex-1 text-center bg-white py-1.5 rounded-lg border border-orange-300 text-slate-700">#3 Lanjut</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dimensi Profil Lulusan -->
+                        <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-200">
+                            <span class="text-xs font-extrabold text-slate-700 mr-1">Dimensi Profil Lulusan:</span>
+                            <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-3 py-1 rounded-full"><i class="fa-solid fa-brain mr-1"></i>Penalaran Kritis</span>
+                            <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full"><i class="fa-solid fa-handshake mr-1"></i>Kolaborasi</span>
+                            <span class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full"><i class="fa-solid fa-person-rays mr-1"></i>Kemandirian</span>
+                            <span class="bg-sky-100 text-sky-800 text-xs font-bold px-3 py-1 rounded-full"><i class="fa-solid fa-comments mr-1"></i>Komunikasi</span>
+                            <span class="bg-fuchsia-100 text-fuchsia-800 text-xs font-bold px-3 py-1 rounded-full"><i class="fa-solid fa-palette mr-1"></i>Kreativitas</span>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Navigasi Bawah -->
+                    <div class="flex justify-end">
+                        <button onclick="goToStep(1)" class="bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 active:scale-95 text-slate-950 font-extrabold py-3 px-6 rounded-2xl shadow-lg transition flex items-center gap-2">
+                            Mulai Langkah 1: Class Presentation <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================== -->
+        <!-- STEP 1: CLASS PRESENTATION (MAKROSKOPIK & MIKROSKOPIK) -->
+        <!-- ====================================================== -->
+        <section id="step-1" class="step-section hidden space-y-6">
+            <!-- Sub-Navigasi 1A (Makroskopik) & 1B (Mikroskopik) -->
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-white/90 backdrop-blur-md p-2.5 rounded-2xl shadow border border-slate-200">
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="switchSubStep1('makro')" id="subbtn-makro" class="px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm bg-gradient-to-r from-orange-500 to-amber-500 text-slate-950 shadow flex items-center gap-2 transition">
+                        <i class="fa-solid fa-fire"></i> Bagian 1A: Makroskopik (40 dtk)
+                    </button>
+                    <button onclick="switchSubStep1('mikro')" id="subbtn-mikro" class="px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center gap-2 transition">
+                        <i class="fa-solid fa-atom"></i> Bagian 1B: Mikroskopik Anak Tangga Bohr (110 dtk)
+                    </button>
+                </div>
+                <span class="text-xs font-bold text-teal-800 bg-teal-100 px-3 py-1.5 rounded-full">
+                    Tahap 1 TGT • 00:45 – 03:15 (150 detik)
+                </span>
+            </div>
+
+            <!-- BAGIAN 1A: FENOMENA MAKROSKOPIK (API KOMPOR + NaCl) -->
+            <div id="substep-makro" class="glass-card rounded-3xl shadow-xl border-2 border-amber-200 overflow-hidden">
+                <div class="bg-gradient-to-r from-orange-500 via-amber-500 to-yellow-400 px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="text-base sm:text-lg font-extrabold text-slate-950 flex items-center gap-2">
+                        <i class="fa-solid fa-fire-flame-curved"></i> Demonstrasi Makroskopik: Uji Nyala Garam Dapur (NaCl)
+                    </h2>
+                    <span class="bg-slate-900/15 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full">00:45 – 01:25 (40 detik)</span>
+                </div>
+
+                <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Viewport Simulasi Kompor -->
+                    <div class="lg:col-span-7 flex flex-col items-center">
+                        <div id="stove-viewport" class="relative w-full max-w-xl h-80 sm:h-96 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-800 rounded-3xl overflow-hidden shadow-2xl border-4 border-slate-700 flex flex-col items-center justify-end pb-7">
+                            <!-- Cahaya Pendar Api di Latar -->
+                            <div id="flame-ambient-glow" class="absolute bottom-14 w-64 h-64 rounded-full bg-blue-500/25 blur-3xl transition-colors duration-500 pointer-events-none"></div>
+
+                            <!-- Badge Status Api -->
+                            <div id="flame-status-badge" class="absolute top-4 left-4 bg-blue-600/90 backdrop-blur-sm text-white text-xs font-extrabold px-3.5 py-1.5 rounded-full flex items-center gap-2 shadow-lg border border-blue-400/50">
+                                <span class="w-2.5 h-2.5 rounded-full bg-cyan-200 animate-pulse"></span>
+                                Api Kompor Normal (Biru)
+                            </div>
+
+                            <!-- Label Spektrum Kuning ~589 nm -->
+                            <div id="wavelength-badge" class="hidden absolute top-4 right-4 bg-yellow-400 text-slate-950 text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow-lg border-2 border-yellow-200 animate-bounce">
+                                <i class="fa-solid fa-sun mr-1"></i> λ ≈ 589 nm (Kuning Na)
+                            </div>
+
+                            <!-- Sendok Garam NaCl -->
+                            <div id="salt-spoon" class="absolute top-12 z-20 transition-all duration-700 ease-in-out flex flex-col items-center" style="transform: translateX(135px) rotate(0deg);">
+                                <div class="text-white text-[11px] font-bold bg-slate-800/90 border border-slate-600 px-2.5 py-0.5 rounded-full mb-1 shadow">
+                                    Garam Dapur (NaCl) — Putih
+                                </div>
+                                <svg width="110" height="36" viewBox="0 0 110 36">
+                                    <rect x="42" y="15" width="64" height="7" rx="3.5" fill="#94a3b8"/>
+                                    <ellipse cx="26" cy="20" rx="22" ry="9" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/>
+                                    <!-- Tumpukan Kristal NaCl -->
+                                    <ellipse cx="26" cy="15" rx="16" ry="6" fill="#ffffff"/>
+                                    <circle cx="20" cy="14" r="1.5" fill="#e2e8f0"/>
+                                    <circle cx="27" cy="12" r="1.5" fill="#e2e8f0"/>
+                                    <circle cx="32" cy="15" r="1.5" fill="#e2e8f0"/>
+                                </svg>
+                            </div>
+
+                            <!-- Kontainer Partikel Garam Jatuh & Percikan -->
+                            <div id="salt-particles-container" class="absolute inset-x-0 top-20 h-48 pointer-events-none flex justify-center z-20"></div>
+
+                            <!-- Nyala Api SVG -->
+                            <svg id="burner-flame" class="w-56 h-56 -mb-5 z-10 flame-animate" viewBox="0 0 200 200">
+                                <!-- Api Luar -->
+                                <path id="flame-outer" class="flame-path" d="M100 14 C56 76 30 120 42 162 C52 194 148 194 158 162 C170 120 144 76 100 14 Z" fill="#2563eb" opacity="0.88"/>
+                                <!-- Api Tengah -->
+                                <path id="flame-mid" class="flame-path" d="M100 46 C68 92 52 126 63 160 C74 182 126 182 137 160 C148 126 132 92 100 46 Z" fill="#38bdf8" opacity="0.92"/>
+                                <!-- Api Inti -->
+                                <path id="flame-inner" class="flame-path" d="M100 94 C84 120 78 142 84 162 C89 175 111 175 116 162 C122 142 116 120 100 94 Z" fill="#e0f2fe"/>
+                            </svg>
+
+                            <!-- Kepala Burner Kompor -->
+                            <div class="w-64 h-7 bg-gradient-to-b from-slate-600 to-slate-700 rounded-t-xl border-b-4 border-slate-800 flex justify-around items-center px-5 z-20 shadow-lg">
+                                <div class="w-4 h-2.5 bg-slate-950 rounded-sm"></div>
+                                <div class="w-4 h-2.5 bg-slate-950 rounded-sm"></div>
+                                <div class="w-4 h-2.5 bg-slate-950 rounded-sm"></div>
+                                <div class="w-4 h-2.5 bg-slate-950 rounded-sm"></div>
+                                <div class="w-4 h-2.5 bg-slate-950 rounded-sm"></div>
+                                <div class="w-4 h-2.5 bg-slate-950 rounded-sm"></div>
+                            </div>
+                            <div class="w-80 h-6 bg-slate-800 rounded-b-2xl border-t border-slate-600 z-20 shadow-inner"></div>
+                        </div>
+
+                        <!-- Kontrol Simulasi Api -->
+                        <div class="flex flex-wrap justify-center gap-3 mt-5 w-full max-w-xl">
+                            <button onclick="sprinkleSalt()" class="flex-1 min-w-[200px] bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-500 hover:to-orange-600 active:scale-95 text-slate-950 font-extrabold py-3.5 px-6 rounded-2xl shadow-lg transition flex items-center justify-center gap-2 text-sm sm:text-base">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Taburkan Garam Dapur (NaCl)
+                            </button>
+                            <button onclick="resetFlame()" class="bg-white hover:bg-slate-100 border-2 border-slate-300 active:scale-95 text-slate-800 font-bold py-3.5 px-5 rounded-2xl transition flex items-center justify-center gap-2 text-sm">
+                                <i class="fa-solid fa-rotate-left"></i> Reset Api Biru
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Panduan Observasi & Pertanyaan Pemantik -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="bg-gradient-to-br from-amber-50 to-yellow-50 border-l-4 border-amber-500 rounded-r-2xl p-5 shadow-sm">
+                            <h3 class="text-xs font-extrabold text-amber-800 uppercase tracking-wider flex items-center gap-2 mb-2">
+                                <i class="fa-solid fa-circle-question text-amber-500 text-base"></i> Pertanyaan Pemantik
+                            </h3>
+                            <p class="text-slate-800 text-sm sm:text-base font-semibold leading-relaxed italic">
+                                "Saat garam dapur (NaCl) berwarna putih jatuh ke api kompor biru, mengapa apinya seketika menyala kuning terang? Partikel apa di dalam atom Na yang bergerak saat kena panas, dan kapan tepatnya cahaya kuning itu muncul?"
+                            </p>
+                        </div>
+
+                        <div id="makro-observation-box" class="bg-slate-50 border-2 border-dashed border-slate-300 rounded-2xl p-4 text-sm text-slate-600 transition-all">
+                            <div class="font-bold text-slate-800 mb-1 flex items-center gap-2">
+                                <i class="fa-solid fa-magnifying-glass text-indigo-600"></i> Hasil Pengamatan:
+                            </div>
+                            <p id="makro-obs-text">
+                                Klik tombol <strong>"Taburkan Garam Dapur (NaCl)"</strong> di sebelah kiri dan amati perubahan warna nyala api kompor!
+                            </p>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-2">
+                            <button onclick="goToStep(0)" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-2.5 px-4 rounded-xl text-sm flex items-center gap-2">
+                                <i class="fa-solid fa-arrow-left"></i> Pendahuluan
+                            </button>
+                            <button onclick="switchSubStep1('mikro')" class="bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-700 hover:to-indigo-700 text-white font-extrabold py-2.5 px-5 rounded-xl shadow-md text-sm flex items-center gap-2">
+                                Zoom ke Atom Na (1B) <i class="fa-solid fa-magnifying-glass-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BAGIAN 1B: MIKROSKOPIK (ANALOGI ANAK TANGGA ENERGI BOHR) -->
+            <div id="substep-mikro" class="hidden glass-card rounded-3xl shadow-xl border-2 border-sky-200 overflow-hidden">
+                <div class="bg-gradient-to-r from-blue-600 via-sky-500 to-cyan-500 px-6 py-4 flex flex-wrap items-center justify-between gap-2 text-white">
+                    <h2 class="text-base sm:text-lg font-extrabold flex items-center gap-2">
+                        <i class="fa-solid fa-atom text-cyan-200"></i> Visualisasi Mikroskopik: Analogi "Anak Tangga Energi" Atom Natrium (Na)
+                    </h2>
+                    <span class="bg-white/20 border border-white/30 text-white text-xs font-extrabold px-3 py-1 rounded-full">01:25 – 03:15 (110 detik)</span>
+                </div>
+
+                <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- Panggung Animasi SVG Anak Tangga Bohr -->
+                    <div class="lg:col-span-7 bg-gradient-to-b from-slate-50 to-sky-50/60 border-2 border-sky-200 rounded-2xl p-4 flex flex-col items-center">
+                        <div class="w-full flex flex-wrap items-center justify-between gap-2 mb-3 px-1">
+                            <span class="text-sm font-extrabold text-slate-800 flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-sky-500"></span> Transisi Elektron Terluar Na (3s ⇄ 3p)
+                            </span>
+                            <span id="phase-indicator" class="text-xs font-extrabold bg-sky-600 text-white px-3 py-1 rounded-full shadow-sm">Fase 1 dari 4</span>
+                        </div>
+
+                        <svg id="bohr-stair-svg" viewBox="0 0 640 370" class="w-full h-auto bg-white rounded-2xl border border-slate-200 shadow-inner">
+                            <defs>
+                                <linearGradient id="stepBaseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#cbd5e1"/>
+                                    <stop offset="100%" stop-color="#f1f5f9"/>
+                                </linearGradient>
+                                <linearGradient id="stepHighGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#bae6fd"/>
+                                    <stop offset="100%" stop-color="#e0f2fe"/>
+                                </linearGradient>
+                                <radialGradient id="electronGlow" cx="35%" cy="35%" r="65%">
+                                    <stop offset="0%" stop-color="#38bdf8"/>
+                                    <stop offset="100%" stop-color="#0369a1"/>
+                                </radialGradient>
+                                <radialGradient id="protonGlow" cx="35%" cy="35%" r="65%">
+                                    <stop offset="0%" stop-color="#f87171"/>
+                                    <stop offset="100%" stop-color="#b91c1c"/>
+                                </radialGradient>
+                            </defs>
+
+                            <!-- Sumbu Energi -->
+                            <line x1="48" y1="305" x2="48" y2="38" stroke="#64748b" stroke-width="2.5"/>
+                            <polygon points="48,26 41,42 55,42" fill="#64748b"/>
+                            <text x="16" y="22" font-size="13" font-weight="800" fill="#334155">Energi (E)</text>
+
+                            <!-- Garis Celah Energi ΔE -->
+                            <g id="delta-e-bracket" opacity="0.85">
+                                <line x1="275" y1="145" x2="275" y2="262" stroke="#6366f1" stroke-width="2" stroke-dasharray="4,4"/>
+                                <line x1="268" y1="145" x2="282" y2="145" stroke="#6366f1" stroke-width="2"/>
+                                <line x1="268" y1="262" x2="282" y2="262" stroke="#6366f1" stroke-width="2"/>
+                                <rect x="249" y="192" width="52" height="24" rx="8" fill="#eef2ff" stroke="#818cf8"/>
+                                <text x="275" y="208" text-anchor="middle" font-size="12" font-weight="800" fill="#4338ca">ΔE Na</text>
+                            </g>
+
+                            <!-- Anak Tangga 1: Tingkat Dasar (3s) -->
+                            <rect x="76" y="242" width="180" height="52" rx="10" fill="url(#stepBaseGrad)" stroke="#475569" stroke-width="2.5"/>
+                            <text x="166" y="266" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Tingkat Dasar (3s)</text>
+                            <text x="166" y="284" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">Energi Rendah • Stabil</text>
+
+                            <!-- Anak Tangga 2: Tingkat Eksitasi (3p) -->
+                            <rect x="305" y="122" width="210" height="52" rx="10" fill="url(#stepHighGrad)" stroke="#0284c7" stroke-width="2.5"/>
+                            <text x="410" y="146" text-anchor="middle" font-size="14" font-weight="800" fill="#0c4a6e">Tingkat Tinggi (3p)</text>
+                            <text x="410" y="164" text-anchor="middle" font-size="11" font-weight="600" fill="#0369a1">Tereksitasi • Tidak Stabil</text>
+
+                            <!-- Inti Atom: Proton (p+) Tetap Diam di Bawah -->
+                            <g transform="translate(110, 334)">
+                                <rect x="-34" y="-24" width="445" height="46" rx="23" fill="#fef2f2" stroke="#fca5a5" stroke-width="2"/>
+                                <circle cx="0" cy="-1" r="19" fill="url(#protonGlow)" stroke="#991b1b" stroke-width="2.5"/>
+                                <text x="0" y="4" text-anchor="middle" font-size="15" font-weight="800" fill="#ffffff">p⁺</text>
+                                <text x="34" y="-3" font-size="13" font-weight="800" fill="#991b1b">INTI ATOM: Proton (p⁺) TETAP DIAM!</text>
+                                <text x="34" y="13" font-size="11" font-weight="600" fill="#b91c1c">Proton terikat kuat di inti — tidak melompat &amp; tidak memancarkan warna nyala.</text>
+                            </g>
+
+                            <!-- Panah Fase 2: Eksitasi (Naik Menyerap Panas) -->
+                            <g id="svg-arrow-up" class="opacity-0 transition-opacity duration-500">
+                                <path d="M175 210 Q 230 105 352 98" fill="none" stroke="#f97316" stroke-width="4.5" stroke-dasharray="8,5"/>
+                                <polygon points="362,97 346,90 349,106" fill="#f97316"/>
+                                <rect x="130" y="88" width="160" height="32" rx="16" fill="#ffedd5" stroke="#f97316" stroke-width="2"/>
+                                <text x="210" y="108" text-anchor="middle" font-size="12" font-weight="800" fill="#c2410c">🔥 Serap Panas (Eksitasi)</text>
+                            </g>
+
+                            <!-- Badge Fase 3: Tidak Stabil -->
+                            <g id="svg-unstable-badge" class="opacity-0 transition-opacity duration-300">
+                                <rect x="330" y="34" width="162" height="30" rx="15" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+                                <text x="411" y="53" text-anchor="middle" font-size="12" font-weight="800" fill="#be123c">⚠️ Kondisi Tidak Stabil!</text>
+                            </g>
+
+                            <!-- Panah Fase 4: Emisi (Turun + Cahaya Kuning ~589 nm) -->
+                            <g id="svg-arrow-down" class="opacity-0 transition-opacity duration-500">
+                                <path d="M405 112 Q 390 228 225 228" fill="none" stroke="#eab308" stroke-width="4.5"/>
+                                <polygon points="212,228 228,220 228,236" fill="#eab308"/>
+                                <!-- Gelombang Foton Cahaya Kuning -->
+                                <path class="photon-path" d="M450 102 Q 474 82 498 102 T 546 102 T 594 102" fill="none" stroke="#facc15" stroke-width="6" stroke-linecap="round"/>
+                                <polygon points="608,102 590,93 590,111" fill="#eab308"/>
+                                <rect x="448" y="192" width="175" height="50" rx="14" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/>
+                                <text x="535" y="213" text-anchor="middle" font-size="12.5" font-weight="800" fill="#713f12">✨ Pancaran Cahaya</text>
+                                <text x="535" y="231" text-anchor="middle" font-size="12" font-weight="800" fill="#a16207">Kuning Terang ~589 nm</text>
+                            </g>
+
+                            <!-- Bola Biru: Elektron (e-) -->
+                            <g id="svg-electron" class="electron-move" style="transform: translate(166px, 218px);">
+                                <g id="svg-electron-inner">
+                                    <circle cx="0" cy="0" r="21" fill="url(#electronGlow)" stroke="#e0f2fe" stroke-width="3.5"/>
+                                    <text x="0" y="6" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff">e⁻</text>
+                                </g>
+                            </g>
+                        </svg>
+
+                        <!-- Tombol 4 Fase Manual -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 w-full mt-4">
+                            <button onclick="setBohrPhase(1)" id="btn-phase-1" class="phase-btn bg-sky-600 text-white text-xs font-extrabold py-2.5 px-2 rounded-xl shadow transition">1. Diam (3s)</button>
+                            <button onclick="setBohrPhase(2)" id="btn-phase-2" class="phase-btn bg-white border-2 border-slate-200 text-slate-700 hover:border-orange-400 text-xs font-bold py-2.5 px-2 rounded-xl transition">2. Eksitasi (Naik)</button>
+                            <button onclick="setBohrPhase(3)" id="btn-phase-3" class="phase-btn bg-white border-2 border-slate-200 text-slate-700 hover:border-rose-400 text-xs font-bold py-2.5 px-2 rounded-xl transition">3. Tidak Stabil</button>
+                            <button onclick="setBohrPhase(4)" id="btn-phase-4" class="phase-btn bg-white border-2 border-slate-200 text-slate-700 hover:border-yellow-400 text-xs font-bold py-2.5 px-2 rounded-xl transition">4. Emisi (Turun)</button>
+                        </div>
+
+                        <!-- Kontrol Putar Otomatis & Step -->
+                        <div class="flex flex-wrap gap-2.5 mt-3 w-full">
+                            <button onclick="prevBohrPhase()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs py-2.5 px-4 rounded-xl transition">
+                                <i class="fa-solid fa-backward-step"></i>
+                            </button>
+                            <button onclick="playAutoBohr()" id="btn-autoplay" class="flex-1 bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white text-sm font-extrabold py-2.5 px-4 rounded-xl shadow-md flex items-center justify-center gap-2 transition">
+                                <i class="fa-solid fa-play"></i> Putar Otomatis (1 Siklus Penuh)
+                            </button>
+                            <button onclick="nextBohrPhase()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs py-2.5 px-4 rounded-xl transition">
+                                <i class="fa-solid fa-forward-step"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Penjelasan Rinci Per Fase -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div id="phase-detail-card" class="bg-sky-50 border-l-4 border-sky-600 rounded-r-2xl p-5 shadow-sm transition-all">
+                            <div id="phase-tag" class="inline-block bg-sky-600 text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-full mb-2">FASE 1 • KEADAAN DASAR</div>
+                            <h3 id="phase-title" class="text-lg font-extrabold text-sky-950 mb-2">Diam di Tingkat Dasar (3s)</h3>
+                            <p id="phase-desc" class="text-sm text-slate-700 leading-relaxed">
+                                Sebelum terkena panas api kompor, elektron terluar atom Natrium (<strong>e⁻</strong>) berada dalam keadaan tenang di tingkat energi terendah atau <strong>tingkat dasar (3s)</strong>. Sementara itu, <strong>proton (p⁺)</strong> terikat kuat dan <strong>tetap diam di inti atom</strong>.
+                            </p>
+                        </div>
+
+                        <!-- Alur 4 Kata Kunci -->
+                        <div class="bg-white border-2 border-slate-200 rounded-2xl p-4 space-y-2.5">
+                            <div class="text-xs font-extrabold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
+                                <i class="fa-solid fa-list-ol text-teal-600"></i> Kata Kunci 4 Fase Atom Na (Catat!)
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 text-xs font-bold">
+                                <div id="kw-1" class="bg-sky-100 text-sky-900 border-2 border-sky-400 p-2 rounded-xl transition">1. Diam (3s)</div>
+                                <div id="kw-2" class="bg-slate-50 text-slate-600 border border-slate-200 p-2 rounded-xl transition">2. Eksitasi (Naik 3p)</div>
+                                <div id="kw-3" class="bg-slate-50 text-slate-600 border border-slate-200 p-2 rounded-xl transition">3. Tidak Stabil</div>
+                                <div id="kw-4" class="bg-slate-50 text-slate-600 border border-slate-200 p-2 rounded-xl transition">4. Emisi (Turun + Cahaya)</div>
+                            </div>
+                        </div>
+
+                        <!-- Catatan Ilmiah Modul -->
+                        <div class="bg-amber-50 border border-amber-300 rounded-2xl p-4">
+                            <h4 class="text-xs font-extrabold text-amber-900 uppercase tracking-wider mb-1 flex items-center gap-1.5">
+                                <i class="fa-solid fa-microscope text-amber-600"></i> Catatan Ilmiah Penting
+                            </h4>
+                            <p class="text-xs text-slate-700 leading-relaxed">
+                                Analogi anak tangga adalah penyederhanaan visual. Cahaya kuning Na (<strong>~589 nm</strong>) berasal dari transisi elektron terluar <strong>3p → 3s</strong> (keduanya di kulit ke-3). Model Atom Bohr sendiri hanya akurat secara kuantitatif untuk spesi berelektron satu (seperti atom H).
+                            </p>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-2">
+                            <button onclick="switchSubStep1('makro')" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-2.5 px-4 rounded-xl text-sm flex items-center gap-2">
+                                <i class="fa-solid fa-arrow-left"></i> Makroskopik (1A)
+                            </button>
+                            <button onclick="goToStep(2)" class="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold py-2.5 px-5 rounded-xl shadow-md text-sm flex items-center gap-2">
+                                Lanjut Tahap 2: Teams <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================== -->
+        <!-- STEP 2: TAHAP 2 TGT — TEAMS & MINI-LKT (03:15-04:45)   -->
+        <!-- ====================================================== -->
+        <section id="step-2" class="step-section hidden space-y-6">
+            <div class="glass-card rounded-3xl shadow-xl border-2 border-emerald-200 overflow-hidden">
+                <div class="bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 px-6 py-4 flex flex-wrap items-center justify-between gap-3 text-white">
+                    <div>
+                        <h2 class="text-base sm:text-lg font-extrabold flex items-center gap-2">
+                            <i class="fa-solid fa-users text-emerald-200"></i> Tahap 2 TGT: Teams (Belajar dalam Tim &amp; Mini-LKT 3 Poin)
+                        </h2>
+                        <p class="text-xs text-emerald-100">Diskusi tutor sebaya (peer tutoring) — pastikan #1, #2, dan #3 semuanya paham!</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <!-- Timer Khusus 90 Detik Teams -->
+                        <div class="bg-slate-900/30 border border-white/30 rounded-xl px-3 py-1 flex items-center gap-2">
+                            <i class="fa-solid fa-stopwatch text-yellow-300 text-sm"></i>
+                            <span id="teams-timer-display" class="font-mono font-extrabold text-sm text-yellow-200">01:30</span>
+                            <button onclick="toggleSectionTimer('teams', 90)" id="btn-teams-timer" class="bg-yellow-400 hover:bg-yellow-300 text-slate-950 text-[11px] font-extrabold px-2 py-0.5 rounded-lg">Mulai</button>
+                            <button onclick="resetSectionTimer('teams', 90)" class="text-white/80 hover:text-white text-xs"><i class="fa-solid fa-rotate-left"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-6 space-y-6">
+                    <!-- Aturan Diskusi Kooperatif -->
+                    <div class="bg-emerald-50 border-l-4 border-emerald-500 rounded-r-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="text-sm text-emerald-950 leading-relaxed">
+                            <strong class="block text-emerald-800 mb-0.5"><i class="fa-solid fa-handshake-angle mr-1"></i> Misi Tutor Sebaya (90 Detik):</strong>
+                            Murid yang lebih cepat paham wajib membimbing teman satu timnya. Di babak Turnamen nanti, <strong>teman setim dilarang membisiki</strong> perwakilan yang bertanding—jadi pastikan semua anggota siap sekarang!
+                        </div>
+                        <div class="flex flex-wrap gap-2 shrink-0">
+                            <button onclick="toggleAllLkt(true)" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm transition">
+                                <i class="fa-solid fa-eye mr-1"></i> Buka Semua Jawaban
+                            </button>
+                            <button onclick="toggleAllLkt(false)" class="bg-white hover:bg-slate-100 border border-emerald-300 text-emerald-800 text-xs font-bold px-3.5 py-2 rounded-xl transition">
+                                <i class="fa-solid fa-eye-slash mr-1"></i> Tutup Semua
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 3 Kartu Mini-LKT (Lampiran 1A) -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        <!-- Kartu LKT 1 -->
+                        <div class="bg-white border-2 border-teal-200 rounded-2xl p-5 flex flex-col justify-between shadow-sm hover-lift">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="bg-teal-600 text-white text-xs font-extrabold px-3 py-1 rounded-full">POIN 1 • Bekal #1</span>
+                                    <span class="text-xs font-bold text-teal-700">TP-2</span>
+                                </div>
+                                <h3 class="font-extrabold text-slate-900 text-base leading-snug mb-4">
+                                    Saat garam dapur (NaCl) terkena panas api kompor, partikel apa di dalam atom Na yang berpindah tingkat energi, dan partikel apa yang tetap diam di inti?
+                                </h3>
+                            </div>
+                            <div class="space-y-3">
+                                <div id="lkt-ans-1" class="hidden bg-emerald-50 border-2 border-emerald-300 text-emerald-950 text-sm rounded-xl p-3.5 leading-relaxed">
+                                    <div class="text-xs font-extrabold text-emerald-700 uppercase mb-1"><i class="fa-solid fa-check-double mr-1"></i> Target Jawaban Tim:</div>
+                                    <strong>Elektron (e⁻)</strong> berpindah tingkat energi (naik-turun); sedangkan <strong>proton (p⁺)</strong> tetap diam di inti atom.
+                                </div>
+                                <button onclick="toggleLktAnswer(1)" class="w-full bg-teal-50 hover:bg-teal-100 border-2 border-teal-500 text-teal-800 font-extrabold text-xs py-2.5 rounded-xl transition flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-key"></i> <span id="lkt-btn-text-1">Cek Target Jawaban</span>
+                                </button>
+                                <label class="flex items-center gap-2 text-xs font-semibold text-slate-600 cursor-pointer pt-1">
+                                    <input type="checkbox" onchange="updateTeamReadiness()" class="lkt-check w-4 h-4 accent-emerald-600 rounded">
+                                    Semua anggota tim menguasai Poin 1
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Kartu LKT 2 -->
+                        <div class="bg-white border-2 border-sky-200 rounded-2xl p-5 flex flex-col justify-between shadow-sm hover-lift">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="bg-sky-600 text-white text-xs font-extrabold px-3 py-1 rounded-full">POIN 2 • Bekal #2</span>
+                                    <span class="text-xs font-bold text-sky-700">TP-1</span>
+                                </div>
+                                <h3 class="font-extrabold text-slate-900 text-base leading-snug mb-4">
+                                    Urutkan 4 fase perpindahan elektron atom Na berdasarkan analogi anak tangga energi!
+                                </h3>
+                            </div>
+                            <div class="space-y-3">
+                                <div id="lkt-ans-2" class="hidden bg-emerald-50 border-2 border-emerald-300 text-emerald-950 text-sm rounded-xl p-3.5 leading-relaxed">
+                                    <div class="text-xs font-extrabold text-emerald-700 uppercase mb-1"><i class="fa-solid fa-check-double mr-1"></i> Target Jawaban Tim:</div>
+                                    1) <strong>Diam</strong> di tingkat dasar (3s) → 2) Menyerap panas &amp; naik tingkat (<strong>eksitasi</strong>, 3p) → 3) Kondisi <strong>tidak stabil</strong> → 4) Turun kembali ke tingkat dasar (<strong>emisi</strong>, 3s).
+                                </div>
+                                <button onclick="toggleLktAnswer(2)" class="w-full bg-sky-50 hover:bg-sky-100 border-2 border-sky-500 text-sky-800 font-extrabold text-xs py-2.5 rounded-xl transition flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-key"></i> <span id="lkt-btn-text-2">Cek Target Jawaban</span>
+                                </button>
+                                <label class="flex items-center gap-2 text-xs font-semibold text-slate-600 cursor-pointer pt-1">
+                                    <input type="checkbox" onchange="updateTeamReadiness()" class="lkt-check w-4 h-4 accent-emerald-600 rounded">
+                                    Semua anggota tim menguasai Poin 2
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Kartu LKT 3 -->
+                        <div class="bg-white border-2 border-amber-200 rounded-2xl p-5 flex flex-col justify-between shadow-sm hover-lift">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="bg-amber-500 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full">POIN 3 • Bekal #3</span>
+                                    <span class="text-xs font-bold text-amber-700">TP-1 &amp; TP-2</span>
+                                </div>
+                                <h3 class="font-extrabold text-slate-900 text-base leading-snug mb-4">
+                                    Pada fase manakah cahaya kuning terang (~589 nm) dipancarkan: saat elektron naik atau saat turun? Jelaskan singkat!
+                                </h3>
+                            </div>
+                            <div class="space-y-3">
+                                <div id="lkt-ans-3" class="hidden bg-emerald-50 border-2 border-emerald-300 text-emerald-950 text-sm rounded-xl p-3.5 leading-relaxed">
+                                    <div class="text-xs font-extrabold text-emerald-700 uppercase mb-1"><i class="fa-solid fa-check-double mr-1"></i> Target Jawaban Tim:</div>
+                                    Saat elektron <strong>turun kembali (emisi)</strong> dari tingkat energi tinggi ke tingkat dasar, karena kelebihan energi panas dilepaskan dalam bentuk cahaya kuning (~589 nm).
+                                </div>
+                                <button onclick="toggleLktAnswer(3)" class="w-full bg-amber-50 hover:bg-amber-100 border-2 border-amber-500 text-amber-900 font-extrabold text-xs py-2.5 rounded-xl transition flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-key"></i> <span id="lkt-btn-text-3">Cek Target Jawaban</span>
+                                </button>
+                                <label class="flex items-center gap-2 text-xs font-semibold text-slate-600 cursor-pointer pt-1">
+                                    <input type="checkbox" onchange="updateTeamReadiness()" class="lkt-check w-4 h-4 accent-emerald-600 rounded">
+                                    Semua anggota tim menguasai Poin 3
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Indikator Kesiapan Tim -->
+                    <div id="team-readiness-bar" class="bg-slate-100 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <span id="readiness-icon" class="w-9 h-9 rounded-full bg-slate-300 text-slate-700 flex items-center justify-center font-extrabold">0/3</span>
+                            <div class="text-xs sm:text-sm font-bold text-slate-700" id="readiness-text">Centang poin Mini-LKT yang sudah dikuasai seluruh anggota tim!</div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="goToStep(1)" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-2.5 px-4 rounded-xl text-sm flex items-center gap-2">
+                                <i class="fa-solid fa-arrow-left"></i> Kembali
+                            </button>
+                            <button onclick="goToStep(3)" class="bg-gradient-to-r from-fuchsia-600 to-purple-600 hover:from-fuchsia-700 hover:to-purple-700 text-white font-extrabold py-2.5 px-5 rounded-xl shadow-md text-sm flex items-center gap-2">
+                                Lanjut Tahap 3: Games <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================== -->
+        <!-- STEP 3: TAHAP 3 TGT — GAMES PEMANASAN (04:45-05:45)    -->
+        <!-- ====================================================== -->
+        <section id="step-3" class="step-section hidden space-y-6">
+            <div class="glass-card rounded-3xl shadow-xl border-2 border-fuchsia-200 overflow-hidden">
+                <div class="bg-gradient-to-r from-fuchsia-600 via-purple-600 to-indigo-600 px-6 py-4 flex flex-wrap items-center justify-between gap-3 text-white">
+                    <div>
+                        <h2 class="text-base sm:text-lg font-extrabold flex items-center gap-2">
+                            <i class="fa-solid fa-gamepad text-pink-200"></i> Tahap 3 TGT: Games (Permainan Pemanasan Ber-Hint)
+                        </h2>
+                        <p class="text-xs text-purple-100">Latihan aman sebelum turnamen — skor belum dihitung, salah dapat petunjuk ramah!</p>
+                    </div>
+                    <div class="bg-slate-900/30 border border-white/30 rounded-xl px-3 py-1 flex items-center gap-2">
+                        <i class="fa-solid fa-stopwatch text-yellow-300 text-sm"></i>
+                        <span id="games-timer-display" class="font-mono font-extrabold text-sm text-yellow-200">01:00</span>
+                        <button onclick="toggleSectionTimer('games', 60)" id="btn-games-timer" class="bg-yellow-400 hover:bg-yellow-300 text-slate-950 text-[11px] font-extrabold px-2 py-0.5 rounded-lg">Mulai</button>
+                        <button onclick="resetSectionTimer('games', 60)" class="text-white/80 hover:text-white text-xs"><i class="fa-solid fa-rotate-left"></i></button>
+                    </div>
+                </div>
+
+                <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Aturan Permainan "Tangga Energi Bohr" -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="bg-purple-50 border-2 border-purple-200 rounded-2xl p-5 space-y-3">
+                            <h3 class="font-extrabold text-purple-950 text-base flex items-center gap-2">
+                                <i class="fa-solid fa-scroll text-purple-600"></i> Aturan Main "Tangga Energi Bohr"
+                            </h3>
+                            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-6 h-6 rounded-full bg-purple-600 text-white font-extrabold flex items-center justify-center text-xs shrink-0">1</span>
+                                    <span><strong>Kode Jawab Cepat:</strong> Angkat <strong>1 jari / Kartu A</strong> untuk Proton (p⁺), atau <strong>2 jari / Kartu B</strong> untuk Elektron (e⁻).</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-6 h-6 rounded-full bg-amber-500 text-slate-950 font-extrabold flex items-center justify-center text-xs shrink-0">2</span>
+                                    <span><strong>Mekanisme Challenger:</strong> Saat turnamen, jika jawaban lawan kurang tepat/lengkap, perwakilan tim lain boleh mengoreksi untuk meraih <strong>+5 poin bonus</strong>!</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-6 h-6 rounded-full bg-emerald-600 text-white font-extrabold flex items-center justify-center text-xs shrink-0">3</span>
+                                    <span><strong>Iklim Aman &amp; Sportif:</strong> Jawaban belum tepat = <strong>0 poin</strong> (tanpa pengurangan skor).</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Soal Pemanasan Interaktif (Lampiran 1B) -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="bg-white border-2 border-indigo-200 rounded-2xl p-6 shadow-md">
+                            <div class="inline-flex items-center gap-2 bg-indigo-100 text-indigo-800 text-xs font-extrabold px-3 py-1 rounded-full mb-3">
+                                <i class="fa-solid fa-bolt"></i> SOAL PEMANASAN (TRIAL GAME • BELUM DIHITUNG SKOR)
+                            </div>
+                            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug mb-5">
+                                "Jadi, saat kena panas api kompor, partikel apa yang loncat naik-turun di anak tangga energi ini?"
+                            </h3>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                                <button onclick="checkWarmup('A')" id="warmup-btn-A" class="group bg-rose-50/70 hover:bg-rose-100 border-2 border-rose-200 hover:border-rose-500 rounded-2xl p-4 text-left transition flex items-center gap-3.5 shadow-sm">
+                                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-500 to-red-600 text-white font-extrabold text-xl flex items-center justify-center shrink-0 shadow group-hover:scale-105 transition">
+                                        A
+                                    </div>
+                                    <div>
+                                        <div class="font-extrabold text-slate-900 text-base">Proton (p⁺)</div>
+                                        <div class="text-xs font-semibold text-rose-700 mt-0.5">☝️ Angkat 1 jari / Kartu A</div>
+                                    </div>
+                                </button>
+
+                                <button onclick="checkWarmup('B')" id="warmup-btn-B" class="group bg-sky-50/70 hover:bg-sky-100 border-2 border-sky-200 hover:border-sky-500 rounded-2xl p-4 text-left transition flex items-center gap-3.5 shadow-sm">
+                                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 text-white font-extrabold text-xl flex items-center justify-center shrink-0 shadow group-hover:scale-105 transition">
+                                        B
+                                    </div>
+                                    <div>
+                                        <div class="font-extrabold text-slate-900 text-base">Elektron (e⁻)</div>
+                                        <div class="text-xs font-semibold text-sky-700 mt-0.5">✌️ Angkat 2 jari / Kartu B</div>
+                                    </div>
+                                </button>
+                            </div>
+
+                            <!-- Kotak Umpan Balik / Hint -->
+                            <div id="warmup-feedback" class="hidden rounded-2xl p-4 text-sm leading-relaxed transition-all"></div>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-2">
+                            <button onclick="goToStep(2)" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-2.5 px-4 rounded-xl text-sm flex items-center gap-2">
+                                <i class="fa-solid fa-arrow-left"></i> Mini-LKT Tim
+                            </button>
+                            <button onclick="goToStep(4)" class="bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-slate-950 font-extrabold py-3 px-6 rounded-2xl shadow-lg text-sm flex items-center gap-2">
+                                Mulai Turnamen 3 Babak! <i class="fa-solid fa-trophy"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================== -->
+        <!-- STEP 4: TOURNAMENT 3 BABAK & TEAM RECOGNITION          -->
+        <!-- ====================================================== -->
+        <section id="step-4" class="step-section hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+                <!-- Kolom Kiri (7 kolom): 3 Babak Turnamen + Simpulan Klasikal -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="glass-card rounded-3xl shadow-xl border-2 border-amber-300 overflow-hidden">
+                        <div class="bg-gradient-to-r from-amber-500 via-orange-500 to-red-500 px-6 py-4 flex flex-wrap items-center justify-between gap-2 text-white">
+                            <div>
+                                <h2 class="text-base sm:text-lg font-extrabold flex items-center gap-2">
+                                    <i class="fa-solid fa-trophy text-yellow-200"></i> Tahap 4 TGT: Turnamen Akademik (3 Babak Berjenjang)
+                                </h2>
+                                <p class="text-xs text-amber-100">05:45 – 07:45 (120 dtk) • 40 dtk/babak • Mandiri tanpa dibisiki tim</p>
+                            </div>
+                        </div>
+
+                        <div class="p-6 space-y-5">
+                            <!-- Selector 3 Babak -->
+                            <div class="grid grid-cols-3 gap-2.5">
+                                <button onclick="selectRound(1)" id="btn-round-1" class="round-tab bg-gradient-to-r from-amber-400 to-yellow-400 text-slate-950 border-2 border-amber-500 font-extrabold text-xs sm:text-sm py-3 px-2 rounded-2xl shadow transition">
+                                    <div>Babak 1</div>
+                                    <div class="text-[10px] opacity-80">Perwakilan #1 (Dasar)</div>
+                                </button>
+                                <button onclick="selectRound(2)" id="btn-round-2" class="round-tab bg-slate-100 text-slate-700 hover:bg-slate-200 border-2 border-transparent font-bold text-xs sm:text-sm py-3 px-2 rounded-2xl transition">
+                                    <div>Babak 2</div>
+                                    <div class="text-[10px] opacity-80">Perwakilan #2 (Menengah)</div>
+                                </button>
+                                <button onclick="selectRound(3)" id="btn-round-3" class="round-tab bg-slate-100 text-slate-700 hover:bg-slate-200 border-2 border-transparent font-bold text-xs sm:text-sm py-3 px-2 rounded-2xl transition">
+                                    <div>Babak 3</div>
+                                    <div class="text-[10px] opacity-80">Perwakilan #3 (Lanjut)</div>
+                                </button>
+                            </div>
+
+                            <!-- Timer Cepat Babak (15 dtk Jawab / 10 dtk Challenger / 40 dtk Babak) -->
+                            <div class="bg-slate-900 text-white rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center font-extrabold text-lg">
+                                        <i class="fa-solid fa-hourglass-half"></i>
+                                    </div>
+                                    <div>
+                                        <div id="round-timer-label" class="text-[11px] text-amber-300 font-bold uppercase">Timer Babak Turnamen</div>
+                                        <div id="round-timer-display" class="font-mono text-2xl font-extrabold leading-none">00:15</div>
+                                    </div>
+                                </div>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <button onclick="startRoundCountdown(15, 'Waktu Jawab Lisan (15 dtk)')" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold px-3 py-2 rounded-xl transition">
+                                        ▶ 15 dtk Jawab
+                                    </button>
+                                    <button onclick="startRoundCountdown(10, 'Kesempatan Challenger (10 dtk)')" class="bg-fuchsia-500 hover:bg-fuchsia-400 text-white text-xs font-extrabold px-3 py-2 rounded-xl transition">
+                                        ⚡ 10 dtk Challenger
+                                    </button>
+                                    <button onclick="stopRoundCountdown()" class="bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold px-3 py-2 rounded-xl transition">
+                                        <i class="fa-solid fa-stop"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Kartu Soal Aktif (Lampiran 1C) -->
+                            <div class="bg-gradient-to-br from-amber-50 to-orange-50 border-2 border-amber-300 rounded-2xl p-5 space-y-4">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span id="round-meta" class="bg-amber-200 text-amber-950 text-xs font-extrabold px-3 py-1 rounded-full">
+                                        Babak 1 • Perwakilan #1 • C1–C2 (TP-2)
+                                    </span>
+                                    <span class="text-xs font-bold text-rose-700 flex items-center gap-1">
+                                        <i class="fa-solid fa-volume-xmark"></i> Tim Dilarang Membisiki!
+                                    </span>
+                                </div>
+
+                                <p id="round-question" class="text-base sm:text-lg font-extrabold text-slate-900 leading-relaxed">
+                                    "Ketika api kompor memanaskan atom Na dalam garam dapur, mengapa proton (p⁺) tidak menyebabkan pancaran warna nyala? Partikel apa yang sebenarnya berpindah tingkat energi?"
+                                </p>
+
+                                <!-- Kunci Jawaban & Cek Challenger -->
+                                <div id="round-answer-box" class="hidden bg-white border-l-4 border-emerald-500 rounded-r-xl p-4 shadow-sm space-y-1.5">
+                                    <div class="text-xs font-extrabold text-emerald-700 uppercase flex items-center gap-1.5">
+                                        <i class="fa-solid fa-shield-check"></i> Kunci Jawaban &amp; Cek Challenger:
+                                    </div>
+                                    <div id="round-answer-text" class="text-sm text-slate-800 leading-relaxed font-medium">
+                                        Karena <strong>proton (p⁺)</strong> terikat diam di inti atom; partikel yang berpindah tingkat energi adalah <strong>elektron (e⁻)</strong>. <br><span class="text-xs text-fuchsia-700 font-bold">Catatan Challenger:</span> Challenger dapat mengoreksi jika jawaban tidak menyebut alasan posisi p⁺.
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                                    <button onclick="toggleRoundAnswer()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs px-4 py-2.5 rounded-xl shadow transition flex items-center gap-2">
+                                        <i class="fa-solid fa-key"></i> <span id="round-ans-btn-text">Tampilkan Kunci Jawaban</span>
+                                    </button>
+                                    <span class="text-[11px] font-semibold text-slate-600">Catat poin langsung di Papan Skor →</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tahap 5 TGT: Simpulan Klasikal (07:45-08:30) -->
+                    <div class="glass-card rounded-3xl shadow-lg border-2 border-teal-300 overflow-hidden">
+                        <div class="bg-gradient-to-r from-teal-600 to-emerald-600 px-6 py-3.5 flex items-center justify-between text-white">
+                            <h3 class="font-extrabold text-sm sm:text-base flex items-center gap-2">
+                                <i class="fa-solid fa-award text-yellow-300"></i> Tahap 5 TGT: Simpulan Klasikal (07:45 – 08:30)
+                            </h3>
+                            <button onclick="toggleConclusion()" class="bg-white/20 hover:bg-white/30 text-xs font-bold px-3 py-1 rounded-full transition">
+                                <span id="btn-concl-text">Tampilkan Simpulan</span>
+                            </button>
+                        </div>
+                        <div id="classical-conclusion" class="hidden p-5 bg-gradient-to-br from-teal-50 to-emerald-50">
+                            <p class="text-sm sm:text-base font-extrabold text-teal-950 leading-relaxed text-center italic">
+                                "Cahaya kuning (~589 nm) muncul karena <span class="text-sky-700 underline">elektron (e⁻)</span> atom Na menyerap panas, naik ke tingkat energi lebih tinggi (<span class="text-orange-600">eksitasi</span>), lalu turun kembali (<span class="text-amber-600">emisi</span>) sambil memancarkan cahaya, sementara <span class="text-rose-700 underline">proton (p⁺) diam di inti</span>."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan (5 kolom): Papan Skor Mini TGT Rinci (Lampiran 1D) -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="glass-card rounded-3xl shadow-xl border-2 border-slate-300 overflow-hidden sticky top-28">
+                        <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 px-5 py-4 text-white flex items-center justify-between">
+                            <div>
+                                <h3 class="font-extrabold text-base flex items-center gap-2">
+                                    <i class="fa-solid fa-ranking-star text-yellow-400"></i> Papan Skor Mini TGT
+                                </h3>
+                                <p class="text-[11px] text-slate-300">Aktif untuk <strong id="score-active-round-label" class="text-yellow-300">Babak 1 (#1)</strong></p>
+                            </div>
+                            <button onclick="resetScores()" title="Reset Semua Skor" class="bg-white/15 hover:bg-white/25 text-xs font-bold px-2.5 py-1.5 rounded-lg transition">
+                                <i class="fa-solid fa-rotate-left"></i> Reset
+                            </button>
+                        </div>
+
+                        <div class="p-4 space-y-3.5">
+                            <!-- Kartu Tim A -->
+                            <div class="bg-gradient-to-r from-yellow-50 to-amber-50 border-2 border-yellow-400 rounded-2xl p-3.5 shadow-sm">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="font-extrabold text-sm text-amber-950 flex items-center gap-2">
+                                        <span class="w-3.5 h-3.5 rounded-full bg-yellow-400 border-2 border-amber-600"></span> Tim A (Kuning)
+                                    </span>
+                                    <span id="badge-team-A" class="text-[11px] font-extrabold bg-white border border-yellow-400 text-amber-900 px-2.5 py-0.5 rounded-full">Good Team</span>
+                                </div>
+                                <div class="flex items-center justify-between gap-2 mb-2">
+                                    <div>
+                                        <span id="score-A" class="text-3xl font-extrabold text-slate-900">0</span>
+                                        <span class="text-xs font-bold text-slate-500 ml-1">poin</span>
+                                    </div>
+                                    <div class="flex flex-wrap justify-end gap-1">
+                                        <button onclick="addTeamScore('A', 20, false)" class="bg-yellow-400 hover:bg-yellow-500 text-slate-950 text-[11px] font-extrabold px-2 py-1 rounded-lg shadow-sm" title="Benar Tercepat & Lengkap">+20</button>
+                                        <button onclick="addTeamScore('A', 15, false)" class="bg-amber-200 hover:bg-amber-300 text-slate-900 text-[11px] font-extrabold px-2 py-1 rounded-lg" title="Benar Serentak">+15</button>
+                                        <button onclick="addTeamScore('A', 10, false)" class="bg-white border border-amber-400 hover:bg-amber-100 text-slate-800 text-[11px] font-bold px-2 py-1 rounded-lg" title="Benar Parsial">+10</button>
+                                        <button onclick="addTeamScore('A', 5, true)" class="bg-fuchsia-600 hover:bg-fuchsia-700 text-white text-[11px] font-extrabold px-2 py-1 rounded-lg" title="Bonus Challenger">+5⚡</button>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-4 gap-1 text-[10px] text-center bg-white/80 rounded-lg p-1 border border-yellow-200 font-bold text-slate-600">
+                                    <div>B1: <span id="A-b1" class="text-slate-900">0</span></div>
+                                    <div>B2: <span id="A-b2" class="text-slate-900">0</span></div>
+                                    <div>B3: <span id="A-b3" class="text-slate-900">0</span></div>
+                                    <div class="text-fuchsia-700">Ch: <span id="A-ch">0</span></div>
+                                </div>
+                            </div>
+
+                            <!-- Kartu Tim B -->
+                            <div class="bg-gradient-to-r from-sky-50 to-blue-50 border-2 border-sky-400 rounded-2xl p-3.5 shadow-sm">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="font-extrabold text-sm text-sky-950 flex items-center gap-2">
+                                        <span class="w-3.5 h-3.5 rounded-full bg-sky-500 border-2 border-sky-700"></span> Tim B (Biru)
+                                    </span>
+                                    <span id="badge-team-B" class="text-[11px] font-extrabold bg-white border border-sky-400 text-sky-900 px-2.5 py-0.5 rounded-full">Good Team</span>
+                                </div>
+                                <div class="flex items-center justify-between gap-2 mb-2">
+                                    <div>
+                                        <span id="score-B" class="text-3xl font-extrabold text-slate-900">0</span>
+                                        <span class="text-xs font-bold text-slate-500 ml-1">poin</span>
+                                    </div>
+                                    <div class="flex flex-wrap justify-end gap-1">
+                                        <button onclick="addTeamScore('B', 20, false)" class="bg-sky-500 hover:bg-sky-600 text-white text-[11px] font-extrabold px-2 py-1 rounded-lg shadow-sm" title="Benar Tercepat & Lengkap">+20</button>
+                                        <button onclick="addTeamScore('B', 15, false)" class="bg-sky-200 hover:bg-sky-300 text-slate-900 text-[11px] font-extrabold px-2 py-1 rounded-lg" title="Benar Serentak">+15</button>
+                                        <button onclick="addTeamScore('B', 10, false)" class="bg-white border border-sky-400 hover:bg-sky-100 text-slate-800 text-[11px] font-bold px-2 py-1 rounded-lg" title="Benar Parsial">+10</button>
+                                        <button onclick="addTeamScore('B', 5, true)" class="bg-fuchsia-600 hover:bg-fuchsia-700 text-white text-[11px] font-extrabold px-2 py-1 rounded-lg" title="Bonus Challenger">+5⚡</button>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-4 gap-1 text-[10px] text-center bg-white/80 rounded-lg p-1 border border-sky-200 font-bold text-slate-600">
+                                    <div>B1: <span id="B-b1" class="text-slate-900">0</span></div>
+                                    <div>B2: <span id="B-b2" class="text-slate-900">0</span></div>
+                                    <div>B3: <span id="B-b3" class="text-slate-900">0</span></div>
+                                    <div class="text-fuchsia-700">Ch: <span id="B-ch">0</span></div>
+                                </div>
+                            </div>
+
+                            <!-- Kartu Tim C -->
+                            <div class="bg-gradient-to-r from-orange-50 to-rose-50 border-2 border-orange-400 rounded-2xl p-3.5 shadow-sm">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="font-extrabold text-sm text-orange-950 flex items-center gap-2">
+                                        <span class="w-3.5 h-3.5 rounded-full bg-orange-500 border-2 border-orange-700"></span> Tim C (Oranye)
+                                    </span>
+                                    <span id="badge-team-C" class="text-[11px] font-extrabold bg-white border border-orange-400 text-orange-900 px-2.5 py-0.5 rounded-full">Good Team</span>
+                                </div>
+                                <div class="flex items-center justify-between gap-2 mb-2">
+                                    <div>
+                                        <span id="score-C" class="text-3xl font-extrabold text-slate-900">0</span>
+                                        <span class="text-xs font-bold text-slate-500 ml-1">poin</span>
+                                    </div>
+                                    <div class="flex flex-wrap justify-end gap-1">
+                                        <button onclick="addTeamScore('C', 20, false)" class="bg-orange-500 hover:bg-orange-600 text-white text-[11px] font-extrabold px-2 py-1 rounded-lg shadow-sm" title="Benar Tercepat & Lengkap">+20</button>
+                                        <button onclick="addTeamScore('C', 15, false)" class="bg-orange-200 hover:bg-orange-300 text-slate-900 text-[11px] font-extrabold px-2 py-1 rounded-lg" title="Benar Serentak">+15</button>
+                                        <button onclick="addTeamScore('C', 10, false)" class="bg-white border border-orange-400 hover:bg-orange-100 text-slate-800 text-[11px] font-bold px-2 py-1 rounded-lg" title="Benar Parsial">+10</button>
+                                        <button onclick="addTeamScore('C', 5, true)" class="bg-fuchsia-600 hover:bg-fuchsia-700 text-white text-[11px] font-extrabold px-2 py-1 rounded-lg" title="Bonus Challenger">+5⚡</button>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-4 gap-1 text-[10px] text-center bg-white/80 rounded-lg p-1 border border-orange-200 font-bold text-slate-600">
+                                    <div>B1: <span id="C-b1" class="text-slate-900">0</span></div>
+                                    <div>B2: <span id="C-b2" class="text-slate-900">0</span></div>
+                                    <div>B3: <span id="C-b3" class="text-slate-900">0</span></div>
+                                    <div class="text-fuchsia-700">Ch: <span id="C-ch">0</span></div>
+                                </div>
+                            </div>
+
+                            <!-- Tombol Perayaan Team Recognition -->
+                            <button onclick="celebrateTeams()" class="w-full bg-gradient-to-r from-indigo-600 via-purple-600 to-fuchsia-600 hover:from-indigo-700 hover:to-fuchsia-700 active:scale-95 text-white font-extrabold text-xs sm:text-sm py-3 rounded-2xl shadow-lg transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-champagne-glasses text-yellow-300"></i> Umumkan &amp; Rayakan Predikat Tim!
+                            </button>
+
+                            <!-- Legenda Kriteria Predikat -->
+                            <div class="bg-slate-50 rounded-xl p-3 text-[11px] text-slate-600 border border-slate-200 space-y-1">
+                                <div class="font-extrabold text-slate-800">Predikat Penghargaan (Adaptasi Slavin):</div>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full">⭐ Super Team ≥ 50</span>
+                                    <span class="bg-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded-full">🔥 Great Team 35–49</span>
+                                    <span class="bg-slate-200 text-slate-700 font-bold px-2 py-0.5 rounded-full">👏 Good Team ≤ 34</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between pt-1">
+                                <button onclick="goToStep(3)" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-2 px-3.5 rounded-xl text-xs flex items-center gap-1.5">
+                                    <i class="fa-solid fa-arrow-left"></i> Games
+                                </button>
+                                <button onclick="goToStep(5)" class="bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700 text-white font-extrabold py-2 px-4 rounded-xl text-xs shadow flex items-center gap-1.5">
+                                    Penutup: Refleksi &amp; Tugas <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================== -->
+        <!-- STEP 5: PENUTUP — REFLEKSI (AaL) & TUGAS IA (AoL)      -->
+        <!-- ====================================================== -->
+        <section id="step-5" class="step-section hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+                <!-- Kolom Kiri (5 kolom): Refleksi Diri AaL (Lampiran 3) -->
+                <div class="lg:col-span-5 glass-card rounded-3xl shadow-xl border-2 border-teal-200 overflow-hidden flex flex-col">
+                    <div class="bg-gradient-to-r from-teal-600 to-cyan-600 px-6 py-4 flex items-center justify-between text-white">
+                        <div>
+                            <h2 class="text-base font-extrabold flex items-center gap-2">
+                                <i class="fa-solid fa-thumbs-up text-teal-200"></i> Refleksi Diri Murid (AaL)
+                            </h2>
+                            <p class="text-[11px] text-cyan-100">08:30 – 09:05 (35 dtk) • Isyarat Jempol &amp; Cek Mandiri</p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 space-y-4 flex-grow">
+                        <!-- Refleksi Cepat Isyarat Jempol -->
+                        <div class="bg-teal-50 border border-teal-200 rounded-2xl p-4">
+                            <div class="text-xs font-extrabold text-teal-900 uppercase mb-2.5">Refleksi Cepat di Kelas (Isyarat Jempol):</div>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button onclick="setThumbReflection('up')" class="bg-white hover:bg-emerald-50 border-2 border-emerald-300 rounded-xl p-2.5 text-center transition hover-lift">
+                                    <div class="text-2xl">👍</div>
+                                    <div class="text-[11px] font-extrabold text-emerald-800 mt-1">Paham Sekali</div>
+                                    <div class="text-[10px] text-slate-500">Skor 3</div>
+                                </button>
+                                <button onclick="setThumbReflection('mid')" class="bg-white hover:bg-amber-50 border-2 border-amber-300 rounded-xl p-2.5 text-center transition hover-lift">
+                                    <div class="text-2xl">👉</div>
+                                    <div class="text-[11px] font-extrabold text-amber-800 mt-1">Masih Ragu</div>
+                                    <div class="text-[10px] text-slate-500">Skor 2</div>
+                                </button>
+                                <button onclick="setThumbReflection('down')" class="bg-white hover:bg-rose-50 border-2 border-rose-300 rounded-xl p-2.5 text-center transition hover-lift">
+                                    <div class="text-2xl">👎</div>
+                                    <div class="text-[11px] font-extrabold text-rose-800 mt-1">Butuh Bantuan</div>
+                                    <div class="text-[10px] text-slate-500">Skor 1</div>
+                                </button>
+                            </div>
+                            <div id="thumb-feedback" class="hidden mt-3 text-xs rounded-xl p-3 font-medium"></div>
+                        </div>
+
+                        <!-- 4 Pernyataan Lembar Refleksi (Lampiran 3) -->
+                        <div class="space-y-2.5">
+                            <div class="text-xs font-extrabold text-slate-800 uppercase">4 Pernyataan Refleksi Diri (Lampiran 3):</div>
+                            <div class="space-y-2 text-xs">
+                                <div class="bg-white border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-2">
+                                    <span class="text-slate-700 font-medium">1. Menjelaskan mengapa api biru berubah kuning (~589 nm) saat kena NaCl.</span>
+                                    <select onchange="calcReflectionScore()" class="ref-select bg-slate-100 border border-slate-300 rounded-lg px-2 py-1 font-bold text-slate-800 shrink-0">
+                                        <option value="0">-</option>
+                                        <option value="3">👍 3</option>
+                                        <option value="2">👉 2</option>
+                                        <option value="1">👎 1</option>
+                                    </select>
+                                </div>
+                                <div class="bg-white border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-2">
+                                    <span class="text-slate-700 font-medium">2. Membedakan peran elektron (e⁻) yang berpindah &amp; proton (p⁺) diam di inti.</span>
+                                    <select onchange="calcReflectionScore()" class="ref-select bg-slate-100 border border-slate-300 rounded-lg px-2 py-1 font-bold text-slate-800 shrink-0">
+                                        <option value="0">-</option>
+                                        <option value="3">👍 3</option>
+                                        <option value="2">👉 2</option>
+                                        <option value="1">👎 1</option>
+                                    </select>
+                                </div>
+                                <div class="bg-white border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-2">
+                                    <span class="text-slate-700 font-medium">3. Mengurutkan 4 fase eksitasi–emisi atom Na secara mandiri tanpa dibantu tim.</span>
+                                    <select onchange="calcReflectionScore()" class="ref-select bg-slate-100 border border-slate-300 rounded-lg px-2 py-1 font-bold text-slate-800 shrink-0">
+                                        <option value="0">-</option>
+                                        <option value="3">👍 3</option>
+                                        <option value="2">👉 2</option>
+                                        <option value="1">👎 1</option>
+                                    </select>
+                                </div>
+                                <div class="bg-white border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-2">
+                                    <span class="text-slate-700 font-medium">4. Berkontribusi aktif pada tahap Teams dan sportif saat Tournament.</span>
+                                    <select onchange="calcReflectionScore()" class="ref-select bg-slate-100 border border-slate-300 rounded-lg px-2 py-1 font-bold text-slate-800 shrink-0">
+                                        <option value="0">-</option>
+                                        <option value="3">👍 3</option>
+                                        <option value="2">👉 2</option>
+                                        <option value="1">👎 1</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div id="reflection-summary" class="hidden bg-indigo-50 border border-indigo-200 text-indigo-950 rounded-xl p-3 text-xs font-bold"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan (7 kolom): Tugas Rumah Individu & Mini-Lab Golongan IA (Lampiran 4) -->
+                <div class="lg:col-span-7 glass-card rounded-3xl shadow-xl border-2 border-purple-200 overflow-hidden">
+                    <div class="bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 px-6 py-4 flex flex-wrap items-center justify-between gap-2 text-white">
+                        <div>
+                            <h2 class="text-base font-extrabold flex items-center gap-2">
+                                <i class="fa-solid fa-flask-vial text-purple-200"></i> Tugas Rumah Individu (AoL) &amp; Lab Mini Golongan IA
+                            </h2>
+                            <p class="text-[11px] text-purple-100">09:05 – 10:00 (55 dtk) • Akuntabilitas Individu &amp; Diferensiasi Produk</p>
+                        </div>
+                    </div>
+
+                    <div class="p-6 space-y-5">
+                        <!-- Mini-Lab Interaktif Uji Nyala Logam Golongan IA -->
+                        <div class="bg-slate-900 rounded-2xl p-4 text-white border-2 border-slate-700 shadow-inner">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <div class="text-xs font-extrabold text-cyan-300 uppercase tracking-wider">
+                                    <i class="fa-solid fa-wand-sparkles mr-1"></i> Eksplorasi Warna Nyala Logam Golongan IA (Klik Unsur!)
+                                </div>
+                                <span id="ia-badge-role" class="text-[11px] font-bold bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-full">Acuan Kelas (TGT)</span>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                                <!-- Api Mini Golongan IA -->
+                                <div class="sm:col-span-4 flex flex-col items-center justify-center bg-slate-950/80 rounded-2xl py-4 border border-slate-800 relative overflow-hidden">
+                                    <div id="ia-glow" class="absolute w-28 h-28 rounded-full blur-2xl opacity-45 transition-colors duration-500" style="background-color: #facc15;"></div>
+                                    <svg class="w-28 h-28 flame-animate relative z-10" viewBox="0 0 200 200">
+                                        <path id="ia-flame-outer" class="flame-path" d="M100 18 C58 78 34 120 44 160 C54 190 146 190 156 160 C166 120 142 78 100 18 Z" fill="#f59e0b"/>
+                                        <path id="ia-flame-mid" class="flame-path" d="M100 50 C70 95 55 126 65 158 C75 180 125 180 135 158 C145 126 130 95 100 50 Z" fill="#facc15"/>
+                                        <path id="ia-flame-inner" class="flame-path" d="M100 95 C85 120 80 140 85 160 C90 172 110 172 115 160 C120 140 115 120 100 95 Z" fill="#fef9c3"/>
+                                    </svg>
+                                    <div id="ia-symbol-label" class="text-sm font-extrabold text-yellow-300 mt-1 relative z-10">Natrium (Na, Z=11)</div>
+                                </div>
+
+                                <!-- Tombol Pilih Unsur + Detail Spektrum -->
+                                <div class="sm:col-span-8 space-y-3">
+                                    <div class="flex flex-wrap gap-2">
+                                        <button onclick="selectIAMetal('Na')" id="ia-btn-Na" class="ia-btn bg-yellow-400 text-slate-950 font-extrabold text-xs px-3 py-2 rounded-xl shadow">Na (Acuan)</button>
+                                        <button onclick="selectIAMetal('Li')" id="ia-btn-Li" class="ia-btn bg-slate-800 hover:bg-red-700 text-white border border-slate-600 font-bold text-xs px-3 py-2 rounded-xl transition">1. Li (Litium)</button>
+                                        <button onclick="selectIAMetal('K')" id="ia-btn-K" class="ia-btn bg-slate-800 hover:bg-purple-500 text-white border border-slate-600 font-bold text-xs px-3 py-2 rounded-xl transition">2. K (Kalium)</button>
+                                        <button onclick="selectIAMetal('Rb')" id="ia-btn-Rb" class="ia-btn bg-slate-800 hover:bg-fuchsia-700 text-white border border-slate-600 font-bold text-xs px-3 py-2 rounded-xl transition">3. Rb (Rubidium)</button>
+                                        <button onclick="selectIAMetal('Cs')" id="ia-btn-Cs" class="ia-btn bg-slate-800 hover:bg-indigo-600 text-white border border-slate-600 font-bold text-xs px-3 py-2 rounded-xl transition">4. Cs (Sesium)</button>
+                                    </div>
+                                    <div class="bg-slate-800/90 rounded-xl p-3.5 text-xs space-y-1.5 border border-slate-700">
+                                        <div><span class="text-slate-400">Warna Nyala Uji:</span> <strong id="ia-color-name" class="text-yellow-300">Kuning Terang</strong></div>
+                                        <div><span class="text-slate-400">Garis Emisi (λ):</span> <strong id="ia-lambda" class="font-mono text-cyan-300">~589 nm</strong></div>
+                                        <div id="ia-note" class="text-slate-300 leading-relaxed pt-1 border-t border-slate-700">
+                                            Acuan utama yang dipelajari di kelas melalui Model TGT. Pilih salah satu dari Li, K, Rb, atau Cs untuk tugas rumah individumu!
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-[11px] text-slate-400 mt-2.5 italic">
+                                *Catatan ilmiah: K, Rb, dan Cs memancarkan beberapa garis spektrum sekaligus sehingga warna yang tampak adalah perpaduannya. Fransium (Fr) dikecualikan karena radioaktif dan sangat langka.
+                            </p>
+                        </div>
+
+                        <!-- Petunjuk Diferensiasi Produk & 4 Poin Wajib -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="bg-purple-50 border border-purple-200 rounded-2xl p-4">
+                                <h3 class="text-xs font-extrabold text-purple-900 uppercase mb-2 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-shapes text-purple-600"></i> Pilih 1 Format Karya (Minat)
+                                </h3>
+                                <div class="grid grid-cols-2 gap-2 text-xs font-bold text-purple-950">
+                                    <div class="bg-white p-2 rounded-xl border border-purple-200 text-center"><i class="fa-solid fa-chart-pie text-purple-500 mr-1"></i>Infografis</div>
+                                    <div class="bg-white p-2 rounded-xl border border-purple-200 text-center"><i class="fa-solid fa-image text-pink-500 mr-1"></i>Poster</div>
+                                    <div class="bg-white p-2 rounded-xl border border-purple-200 text-center"><i class="fa-solid fa-book-open text-indigo-500 mr-1"></i>Booklet Saku</div>
+                                    <div class="bg-white p-2 rounded-xl border border-purple-200 text-center"><i class="fa-solid fa-video text-rose-500 mr-1"></i>Video ±1 mnt</div>
+                                </div>
+                            </div>
+
+                            <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4">
+                                <h3 class="text-xs font-extrabold text-indigo-900 uppercase mb-2 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-list-check text-indigo-600"></i> 4 Poin Wajib dalam Karya
+                                </h3>
+                                <ol class="list-decimal list-inside text-xs text-slate-700 space-y-1 font-medium">
+                                    <li>Urutan 4 fase eksitasi–emisi logam pilihan.</li>
+                                    <li>Tegas menyebut <strong>e⁻ berpindah</strong>, <strong>p⁺ diam</strong> di inti.</li>
+                                    <li>Kaitkan celah energi (<strong>ΔE</strong>) dengan warna &amp; bandingkan dgn <strong>Na (~589 nm)</strong>.</li>
+                                    <li>Penyajian jelas, rapi, dan komunikatif.</li>
+                                </ol>
+                            </div>
+                        </div>
+
+                        <!-- Accordion Rubrik Penilaian (Lampiran 4C) -->
+                        <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                            <button onclick="toggleRubric()" class="w-full bg-slate-100 hover:bg-slate-200 px-4 py-3 text-left text-xs font-extrabold text-slate-800 flex items-center justify-between transition">
+                                <span><i class="fa-solid fa-clipboard-check text-teal-600 mr-1.5"></i> Lihat Kriteria Skor 4 (Sangat Baik) — Rubrik Tugas Rumah (Skor Maks 16)</span>
+                                <i id="rubric-chevron" class="fa-solid fa-chevron-down transition-transform"></i>
+                            </button>
+                            <div id="rubric-panel" class="hidden p-4 bg-white text-xs space-y-2 border-t border-slate-200">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5">
+                                        <strong class="text-emerald-900 block">1. Urutan Eksitasi–Emisi (Skor 4)</strong>
+                                        Menjelaskan ke-4 fase (diam → eksitasi → tidak stabil → emisi) secara runtut dan tepat.
+                                    </div>
+                                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5">
+                                        <strong class="text-emerald-900 block">2. Ketepatan Partikel e⁻ vs p⁺ (Skor 4)</strong>
+                                        Menegaskan eksplisit e⁻ berpindah tingkat energi, sedangkan p⁺ diam di inti atom.
+                                    </div>
+                                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5">
+                                        <strong class="text-emerald-900 block">3. Warna Khas &amp; Bandingkan Na (Skor 4)</strong>
+                                        Menjelaskan warna khas akibat perbedaan ΔE saat e⁻ turun, lengkap pembandingan dgn Na (~589 nm).
+                                    </div>
+                                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5">
+                                        <strong class="text-emerald-900 block">4. Kejelasan Penyajian (Skor 4)</strong>
+                                        Visual/audio sangat jelas, rapi, komunikatif, dan mudah dipahami sesuai format media.
+                                    </div>
+                                </div>
+                                <div class="text-[11px] text-slate-600 pt-1">
+                                    <strong>Nilai Akhir = (Total Skor ÷ 16) × 100</strong> • Sangat Baik: 14–16 (87,5–100) | Baik: 12–13 | Perlu Bimbingan: 4–11.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-1">
+                            <button onclick="goToStep(4)" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-2.5 px-4 rounded-xl text-sm flex items-center gap-2">
+                                <i class="fa-solid fa-arrow-left"></i> Turnamen &amp; Skor
+                            </button>
+                            <button onclick="goToStep(0)" class="bg-gradient-to-r from-indigo-600 to-teal-600 hover:from-indigo-700 hover:to-teal-700 text-white font-extrabold py-2.5 px-5 rounded-xl shadow text-sm flex items-center gap-2">
+                                <i class="fa-solid fa-house"></i> Kembali ke Awal
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================================================== -->
+    <!-- FOOTER                                                     -->
+    <!-- ========================================================== -->
+    <footer class="bg-gradient-to-r from-slate-900 via-indigo-950 to-teal-950 text-slate-300 text-xs py-5 mt-10 shadow-inner">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div>&copy; 2026 Media Pembelajaran Interaktif Kimia Kelas X (Fase E) • Model Atom Bohr (Uji Nyala NaCl)</div>
+            <div>Disusun oleh: <strong class="text-yellow-300">Farikhah Coretta, S.Pd</strong></div>
+        </div>
+    </footer>
+
+    <!-- ========================================================== -->
+    <!-- JAVASCRIPT LOGIKA INTERAKTIF LENGKAP                       -->
+    <!-- ========================================================== -->
+    <script>
+        /* =========================================================
+           0. SISTEM SUARA SYNTHESIZER (WEB AUDIO API - TANPA URL)
+           ========================================================= */
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function playTone(freq, duration = 0.14, type = 'sine', gainVal = 0.08) {
+            if (!soundEnabled) return;
+            try {
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContextClass();
+                }
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {
+                // Abaikan jika browser memblokir audio otomatis
+            }
+        }
+
+        function playSuccessChord() {
+            playTone(523.25, 0.15, 'triangle', 0.09);
+            setTimeout(() => playTone(659.25, 0.15, 'triangle', 0.09), 90);
+            setTimeout(() => playTone(783.99, 0.25, 'triangle', 0.1), 180);
+        }
+
+        function playHintSound() {
+            playTone(300, 0.16, 'sine', 0.08);
+            setTimeout(() => playTone(260, 0.2, 'sine', 0.07), 120);
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('btn-sound');
+            btn.innerHTML = soundEnabled
+                ? '<i class="fa-solid fa-volume-high"></i>'
+                : '<i class="fa-solid fa-volume-xmark"></i>';
+            btn.classList.toggle('text-yellow-200', soundEnabled);
+            btn.classList.toggle('text-slate-400', !soundEnabled);
+            showToast(soundEnabled ? 'Efek suara diaktifkan' : 'Efek suara dimatikan', 'info');
+        }
+
+        /* =========================================================
+           1. TOAST NOTIFIKASI (PENGGANTI ALERT)
+           ========================================================= */
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                info: 'bg-slate-900 text-white border-indigo-400',
+                success: 'bg-emerald-700 text-white border-emerald-300',
+                warn: 'bg-amber-500 text-slate-950 border-yellow-200'
+            };
+            toast.className = `${colors[type] || colors.info} border-l-4 rounded-xl px-4 py-3 text-xs font-bold shadow-xl pointer-events-auto transition-all duration-300 opacity-0 translate-y-2`;
+            toast.innerHTML = message;
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('opacity-0', 'translate-y-2');
+            });
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 2600);
+        }
+
+        /* =========================================================
+           2. TIMER GLOBAL 10 MENIT (600 DETIK)
+           ========================================================= */
+        let globalSeconds = 600;
+        let globalTimerInterval = null;
+
+        function formatMMSS(sec) {
+            const m = String(Math.floor(sec / 60)).padStart(2, '0');
+            const s = String(sec % 60).padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function toggleGlobalTimer() {
+            const btn = document.getElementById('btn-global-timer');
+            if (globalTimerInterval) {
+                clearInterval(globalTimerInterval);
+                globalTimerInterval = null;
+                btn.innerHTML = '<i class="fa-solid fa-play"></i>';
+            } else {
+                playTone(660, 0.1, 'sine', 0.06);
+                btn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+                globalTimerInterval = setInterval(() => {
+                    if (globalSeconds > 0) {
+                        globalSeconds--;
+                        document.getElementById('global-timer-display').textContent = formatMMSS(globalSeconds);
+                        if (globalSeconds === 60) {
+                            showToast('⏱️ Sisa waktu 1 menit! Menuju Penutup & Tugas Rumah.', 'warn');
+                        }
+                    } else {
+                        clearInterval(globalTimerInterval);
+                        globalTimerInterval = null;
+                        btn.innerHTML = '<i class="fa-solid fa-play"></i>';
+                        playSuccessChord();
+                        showToast('⏰ Waktu Microteaching 10 Menit selesai!', 'success');
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetGlobalTimer() {
+            if (globalTimerInterval) {
+                clearInterval(globalTimerInterval);
+                globalTimerInterval = null;
+            }
+            globalSeconds = 600;
+            document.getElementById('global-timer-display').textContent = '10:00';
+            document.getElementById('btn-global-timer').innerHTML = '<i class="fa-solid fa-play"></i>';
+        }
+
+        /* =========================================================
+           3. NAVIGASI STEP UTAMA & SUB-STEP 1
+           ========================================================= */
+        function goToStep(stepIndex) {
+            playTone(440 + stepIndex * 40, 0.08, 'sine', 0.05);
+            document.querySelectorAll('.step-section').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById(`step-${stepIndex}`);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.step-nav-btn').forEach(btn => {
+                const isActive = Number(btn.getAttribute('data-step')) === stepIndex;
+                btn.classList.toggle('active', isActive);
+                if (isActive) {
+                    btn.classList.remove('text-white', 'bg-white/15');
+                } else {
+                    btn.classList.add('text-white', 'bg-white/15');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function switchSubStep1(mode) {
+            playTone(540, 0.08, 'sine', 0.05);
+            const makro = document.getElementById('substep-makro');
+            const mikro = document.getElementById('substep-mikro');
+            const btnMakro = document.getElementById('subbtn-makro');
+            const btnMikro = document.getElementById('subbtn-mikro');
+
+            if (mode === 'makro') {
+                makro.classList.remove('hidden');
+                mikro.classList.add('hidden');
+                btnMakro.className = 'px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm bg-gradient-to-r from-orange-500 to-amber-500 text-slate-950 shadow flex items-center gap-2 transition';
+                btnMikro.className = 'px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center gap-2 transition';
+            } else {
+                makro.classList.add('hidden');
+                mikro.classList.remove('hidden');
+                btnMikro.className = 'px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow flex items-center gap-2 transition';
+                btnMakro.className = 'px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center gap-2 transition';
+            }
+        }
+
+        /* =========================================================
+           4. SIMULASI MAKROSKOPIK API KOMPOR (STEP 1A)
+           ========================================================= */
+        function sprinkleSalt() {
+            playTone(720, 0.09, 'triangle', 0.06);
+            const spoon = document.getElementById('salt-spoon');
+            const container = document.getElementById('salt-particles-container');
+            const outer = document.getElementById('flame-outer');
+            const mid = document.getElementById('flame-mid');
+            const inner = document.getElementById('flame-inner');
+            const glow = document.getElementById('flame-ambient-glow');
+            const statusBadge = document.getElementById('flame-status-badge');
+            const waveBadge = document.getElementById('wavelength-badge');
+            const obsBox = document.getElementById('makro-observation-box');
+            const obsText = document.getElementById('makro-obs-text');
+
+            // Gerakkan sendok ke atas api & miringkan
+            spoon.style.transform = 'translateX(0px) rotate(-28deg)';
+
+            // Kristal garam NaCl jatuh
+            container.innerHTML = '';
+            for (let i = 0; i < 24; i++) {
+                const grain = document.createElement('div');
+                grain.className = 'salt-grain w-2 h-2 bg-white rounded-sm absolute shadow';
+                grain.style.left = `calc(50% + ${(Math.random() - 0.5) * 58}px)`;
+                grain.style.animationDelay = `${Math.random() * 0.48}s`;
+                container.appendChild(grain);
+            }
+
+            // Perubahan warna api menjadi kuning terang Na (~589 nm)
+            setTimeout(() => {
+                playSuccessChord();
+                outer.setAttribute('fill', '#f59e0b');
+                mid.setAttribute('fill', '#facc15');
+                inner.setAttribute('fill', '#fef9c3');
+                glow.className = 'absolute bottom-14 w-72 h-72 rounded-full bg-yellow-400/35 blur-3xl transition-colors duration-500 pointer-events-none';
+
+                // Tambah efek percikan cahaya kuning
+                for (let s = 0; s < 12; s++) {
+                    const spark = document.createElement('div');
+                    spark.className = 'spark-dot w-2 h-2 rounded-full bg-yellow-300 absolute bottom-8 shadow';
+                    spark.style.setProperty('--dx', `${(Math.random() - 0.5) * 140}px`);
+                    spark.style.setProperty('--dy', `${-Math.random() * 110 - 20}px`);
+                    container.appendChild(spark);
+                }
+
+                statusBadge.className = 'absolute top-4 left-4 bg-yellow-400 text-slate-950 text-xs font-extrabold px-3.5 py-1.5 rounded-full flex items-center gap-2 shadow-lg border-2 border-yellow-200';
+                statusBadge.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-orange-600 animate-ping"></span> Nyala Kuning Terang Natrium (Na)';
+                waveBadge.classList.remove('hidden');
+
+                obsBox.className = 'bg-amber-50 border-2 border-amber-400 rounded-2xl p-4 text-sm text-amber-950 transition-all shadow-sm';
+                obsText.innerHTML = '<strong>Terbukti!</strong> Api kompor biru seketika berubah menjadi <strong>kuning terang (~589 nm)</strong> saat terkena kristal putih garam dapur (NaCl). Sekarang mari kita <em>zoom</em> ke dalam atom Na di Bagian 1B!';
+            }, 580);
+
+            // Kembalikan sendok ke posisi semula
+            setTimeout(() => {
+                spoon.style.transform = 'translateX(135px) rotate(0deg)';
+            }, 1450);
+        }
+
+        function resetFlame() {
+            playTone(380, 0.08, 'sine', 0.05);
+            document.getElementById('flame-outer').setAttribute('fill', '#2563eb');
+            document.getElementById('flame-mid').setAttribute('fill', '#38bdf8');
+            document.getElementById('flame-inner').setAttribute('fill', '#e0f2fe');
+            document.getElementById('flame-ambient-glow').className = 'absolute bottom-14 w-64 h-64 rounded-full bg-blue-500/25 blur-3xl transition-colors duration-500 pointer-events-none';
+
+            const statusBadge = document.getElementById('flame-status-badge');
+            statusBadge.className = 'absolute top-4 left-4 bg-blue-600/90 backdrop-blur-sm text-white text-xs font-extrabold px-3.5 py-1.5 rounded-full flex items-center gap-2 shadow-lg border border-blue-400/50';
+            statusBadge.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-cyan-200 animate-pulse"></span> Api Kompor Normal (Biru)';
+            document.getElementById('wavelength-badge').classList.add('hidden');
+            document.getElementById('salt-particles-container').innerHTML = '';
+
+            const obsBox = document.getElementById('makro-observation-box');
+            obsBox.className = 'bg-slate-50 border-2 border-dashed border-slate-300 rounded-2xl p-4 text-sm text-slate-600 transition-all';
+            document.getElementById('makro-obs-text').innerHTML = 'Klik tombol <strong>"Taburkan Garam Dapur (NaCl)"</strong> di sebelah kiri dan amati perubahan warna nyala api kompor!';
+        }
+
+        /* =========================================================
+           5. SIMULASI MIKROSKOPIK ANAK TANGGA BOHR (STEP 1B)
+           ========================================================= */
+        let currentBohrPhase = 1;
+        let autoPlayTimer = null;
+
+        const bohrPhases = {
+            1: {
+                indicator: 'Fase 1 dari 4',
+                tag: 'FASE 1 • KEADAAN DASAR',
+                tagClass: 'inline-block bg-sky-600 text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-full mb-2',
+                title: 'Diam di Tingkat Dasar (3s)',
+                titleClass: 'text-lg font-extrabold text-sky-950 mb-2',
+                desc: 'Sebelum terkena panas api kompor, elektron terluar atom Natrium (<strong>e⁻</strong>) berada dalam keadaan tenang di tingkat energi terendah atau <strong>tingkat dasar (3s)</strong>. Sementara itu, <strong>proton (p⁺)</strong> terikat kuat dan <strong>tetap diam di inti atom</strong>.',
+                cardClass: 'bg-sky-50 border-l-4 border-sky-600 rounded-r-2xl p-5 shadow-sm transition-all',
+                tx: 166, ty: 218, vibrate: false, up: false, unstable: false, down: false,
+                kwActive: 'bg-sky-100 text-sky-900 border-2 border-sky-500 p-2 rounded-xl shadow-sm',
+                tone: 392
+            },
+            2: {
+                indicator: 'Fase 2 dari 4',
+                tag: 'FASE 2 • EKSITASI',
+                tagClass: 'inline-block bg-orange-500 text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-full mb-2',
+                title: 'Menyerap Panas & Naik ke 3p (Eksitasi)',
+                titleClass: 'text-lg font-extrabold text-orange-950 mb-2',
+                desc: 'Saat garam dapur (NaCl) terkena panas api kompor, elektron terluar (<strong>e⁻</strong>) <strong>menyerap energi panas</strong> lalu melompat naik ke tingkat energi lebih tinggi (<strong>3p</strong>). Perhatikan: belum ada cahaya kuning yang keluar pada tahap ini!',
+                cardClass: 'bg-orange-50 border-l-4 border-orange-500 rounded-r-2xl p-5 shadow-sm transition-all',
+                tx: 410, ty: 98, vibrate: false, up: true, unstable: false, down: false,
+                kwActive: 'bg-orange-100 text-orange-900 border-2 border-orange-500 p-2 rounded-xl shadow-sm',
+                tone: 523
+            },
+            3: {
+                indicator: 'Fase 3 dari 4',
+                tag: 'FASE 3 • TIDAK STABIL',
+                tagClass: 'inline-block bg-rose-600 text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-full mb-2',
+                title: 'Kondisi Tidak Stabil di Tingkat Tinggi',
+                titleClass: 'text-lg font-extrabold text-rose-950 mb-2',
+                desc: 'Berada di tingkat energi tinggi (<strong>3p</strong>) membuat elektron (<strong>e⁻</strong>) berada dalam <strong>kondisi tidak stabil</strong> (bergetar). Elektron tidak betah di atas dan segera ingin kembali ke tingkat dasarnya.',
+                cardClass: 'bg-rose-50 border-l-4 border-rose-500 rounded-r-2xl p-5 shadow-sm transition-all',
+                tx: 410, ty: 98, vibrate: true, up: false, unstable: true, down: false,
+                kwActive: 'bg-rose-100 text-rose-900 border-2 border-rose-500 p-2 rounded-xl shadow-sm',
+                tone: 587
+            },
+            4: {
+                indicator: 'Fase 4 dari 4',
+                tag: 'FASE 4 • EMISI CAHAYA',
+                tagClass: 'inline-block bg-amber-500 text-slate-950 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full mb-2',
+                title: 'Turun ke 3s & Memancarkan Cahaya Kuning (~589 nm)',
+                titleClass: 'text-lg font-extrabold text-amber-950 mb-2',
+                desc: 'Elektron (<strong>e⁻</strong>) turun kembali ke tingkat dasar (<strong>3s</strong>). Selisih energi (<strong>ΔE</strong>) dilepaskan dalam bentuk <strong>cahaya kuning terang (~589 nm)</strong>! Peristiwa ini disebut <strong>emisi</strong>, sementara <strong>proton (p⁺)</strong> tetap diam di inti.',
+                cardClass: 'bg-yellow-50 border-l-4 border-yellow-500 rounded-r-2xl p-5 shadow-sm transition-all',
+                tx: 166, ty: 218, vibrate: false, up: false, unstable: false, down: true,
+                kwActive: 'bg-yellow-100 text-amber-950 border-2 border-amber-500 p-2 rounded-xl shadow-sm',
+                tone: 659
+            }
+        };
+
+        function setBohrPhase(phase) {
+            currentBohrPhase = phase;
+            const p = bohrPhases[phase];
+            playTone(p.tone, 0.14, 'triangle', 0.07);
+
+            document.getElementById('phase-indicator').textContent = p.indicator;
+            document.getElementById('phase-tag').textContent = p.tag;
+            document.getElementById('phase-tag').className = p.tagClass;
+            document.getElementById('phase-title').textContent = p.title;
+            document.getElementById('phase-title').className = p.titleClass;
+            document.getElementById('phase-desc').innerHTML = p.desc;
+            document.getElementById('phase-detail-card').className = p.cardClass;
+
+            const electron = document.getElementById('svg-electron');
+            const electronInner = document.getElementById('svg-electron-inner');
+            electron.style.transform = `translate(${p.tx}px, ${p.ty}px)`;
+            electronInner.classList.toggle('vibrate-inner', p.vibrate);
+
+            document.getElementById('svg-arrow-up').style.opacity = p.up ? '1' : '0';
+            document.getElementById('svg-unstable-badge').style.opacity = p.unstable ? '1' : '0';
+            document.getElementById('svg-arrow-down').style.opacity = p.down ? '1' : '0';
+
+            // Update tombol fase & kotak kata kunci
+            for (let i = 1; i <= 4; i++) {
+                const btn = document.getElementById(`btn-phase-${i}`);
+                const kw = document.getElementById(`kw-${i}`);
+                if (i === phase) {
+                    btn.className = 'phase-btn bg-sky-600 text-white text-xs font-extrabold py-2.5 px-2 rounded-xl shadow-md transition';
+                    kw.className = p.kwActive;
+                } else {
+                    btn.className = 'phase-btn bg-white border-2 border-slate-200 text-slate-700 hover:border-sky-400 text-xs font-bold py-2.5 px-2 rounded-xl transition';
+                    kw.className = 'bg-slate-50 text-slate-500 border border-slate-200 p-2 rounded-xl transition';
+                }
+            }
+        }
+
+        function prevBohrPhase() {
+            stopAutoBohr();
+            setBohrPhase(currentBohrPhase > 1 ? currentBohrPhase - 1 : 4);
+        }
+
+        function nextBohrPhase() {
+            stopAutoBohr();
+            setBohrPhase(currentBohrPhase < 4 ? currentBohrPhase + 1 : 1);
+        }
+
+        function stopAutoBohr() {
+            if (autoPlayTimer) {
+                clearInterval(autoPlayTimer);
+                autoPlayTimer = null;
+                document.getElementById('btn-autoplay').innerHTML = '<i class="fa-solid fa-play"></i> Putar Otomatis (1 Siklus Penuh)';
+            }
+        }
+
+        function playAutoBohr() {
+            stopAutoBohr();
+            let step = 1;
+            setBohrPhase(step);
+            document.getElementById('btn-autoplay').innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memutar Siklus 4 Fase...';
+            autoPlayTimer = setInterval(() => {
+                step++;
+                if (step > 4) {
+                    stopAutoBohr();
+                    showToast('✨ 1 Siklus Eksitasi–Emisi atom Na selesai!', 'success');
+                } else {
+                    setBohrPhase(step);
+                }
+            }, 2200);
+        }
+
+        /* =========================================================
+           6. TIMER PER BAGIAN (TEAMS 90 dtk & GAMES 60 dtk)
+           ========================================================= */
+        const sectionTimers = {
+            teams: { remaining: 90, interval: null },
+            games: { remaining: 60, interval: null }
+        };
+
+        function toggleSectionTimer(key, defaultSec) {
+            const st = sectionTimers[key];
+            const btn = document.getElementById(`btn-${key}-timer`);
+            const disp = document.getElementById(`${key}-timer-display`);
+
+            if (st.interval) {
+                clearInterval(st.interval);
+                st.interval = null;
+                btn.textContent = 'Lanjut';
+            } else {
+                if (st.remaining <= 0) st.remaining = defaultSec;
+                playTone(620, 0.08, 'sine', 0.06);
+                btn.textContent = 'Jeda';
+                st.interval = setInterval(() => {
+                    if (st.remaining > 0) {
+                        st.remaining--;
+                        disp.textContent = formatMMSS(st.remaining);
+                    } else {
+                        clearInterval(st.interval);
+                        st.interval = null;
+                        btn.textContent = 'Mulai';
+                        playSuccessChord();
+                        showToast(`⏰ Waktu tahap ${key.toUpperCase()} habis!`, 'warn');
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetSectionTimer(key, defaultSec) {
+            const st = sectionTimers[key];
+            if (st.interval) {
+                clearInterval(st.interval);
+                st.interval = null;
+            }
+            st.remaining = defaultSec;
+            document.getElementById(`${key}-timer-display`).textContent = formatMMSS(defaultSec);
+            document.getElementById(`btn-${key}-timer`).textContent = 'Mulai';
+        }
+
+        /* =========================================================
+           7. MINI-LKT TIM (STEP 2)
+           ========================================================= */
+        function toggleLktAnswer(num) {
+            playTone(500, 0.07, 'sine', 0.05);
+            const box = document.getElementById(`lkt-ans-${num}`);
+            const text = document.getElementById(`lkt-btn-text-${num}`);
+            const isHidden = box.classList.contains('hidden');
+            box.classList.toggle('hidden', !isHidden);
+            text.textContent = isHidden ? 'Sembunyikan Jawaban' : 'Cek Target Jawaban';
+        }
+
+        function toggleAllLkt(show) {
+            for (let i = 1; i <= 3; i++) {
+                document.getElementById(`lkt-ans-${i}`).classList.toggle('hidden', !show);
+                document.getElementById(`lkt-btn-text-${i}`).textContent = show ? 'Sembunyikan Jawaban' : 'Cek Target Jawaban';
+            }
+        }
+
+        function updateTeamReadiness() {
+            const checks = document.querySelectorAll('.lkt-check');
+            let count = 0;
+            checks.forEach(c => { if (c.checked) count++; });
+            const icon = document.getElementById('readiness-icon');
+            const text = document.getElementById('readiness-text');
+            icon.textContent = `${count}/3`;
+            if (count === 3) {
+                playSuccessChord();
+                icon.className = 'w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center font-extrabold shadow';
+                text.innerHTML = '<span class="text-emerald-800">Mantap! Semua poin Mini-LKT sudah dikuasai. Tim siap masuk tahap Games!</span>';
+            } else {
+                icon.className = 'w-9 h-9 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center font-extrabold';
+                text.textContent = `${count} dari 3 poin Mini-LKT dikuasai. Lanjutkan tutor sebaya!`;
+            }
+        }
+
+        /* =========================================================
+           8. GAMES PEMANASAN BER-HINT (STEP 3)
+           ========================================================= */
+        function checkWarmup(choice) {
+            const fb = document.getElementById('warmup-feedback');
+            fb.classList.remove('hidden');
+
+            if (choice === 'A') {
+                playHintSound();
+                fb.className = 'rounded-2xl p-4 text-sm leading-relaxed bg-rose-50 border-2 border-rose-300 text-rose-950 shadow-sm';
+                fb.innerHTML = `
+                    <div class="font-extrabold text-rose-700 mb-1"><i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i> Umpan Balik (Hint) — Tanpa Pengurangan Skor:</div>
+                    "Belum tepat. Lihat bagian bawah panggung simulasi. <strong>Proton (p⁺)</strong> berada di inti atom dan <strong>diam saja</strong>. Coba perhatikan bola kecil berwarna biru yang bergerak naik-turun di anak tangga!"
+                `;
+            } else {
+                playSuccessChord();
+                fb.className = 'rounded-2xl p-4 text-sm leading-relaxed bg-emerald-50 border-2 border-emerald-400 text-emerald-950 shadow-sm';
+                fb.innerHTML = `
+                    <div class="font-extrabold text-emerald-700 mb-1"><i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> Benar sekali!</div>
+                    "<strong>Elektron (e⁻)</strong> berada di kulit luar atom sehingga bebas menyerap panas, melompat naik (<strong>eksitasi</strong>), lalu turun sambil memancarkan cahaya (<strong>emisi</strong>). Siap masuk babak Turnamen?"
+                `;
+            }
+        }
+
+        /* =========================================================
+           9. TURNAMEN 3 BABAK & PAPAN SKOR MINI TGT (STEP 4)
+           ========================================================= */
+        let activeRound = 1;
+        let roundTimerInterval = null;
+
+        const tournamentRounds = {
+            1: {
+                meta: 'Babak 1 • Perwakilan #1 (Kesiapan Dasar) • C1–C2 (TP-2)',
+                q: '"Ketika api kompor memanaskan atom Na dalam garam dapur, mengapa proton (p⁺) tidak menyebabkan pancaran warna nyala? Partikel apa yang sebenarnya berpindah tingkat energi?"',
+                a: 'Karena <strong>proton (p⁺)</strong> terikat diam di inti atom; partikel yang berpindah tingkat energi adalah <strong>elektron (e⁻)</strong>.<br><span class="text-xs text-fuchsia-700 font-bold">Cek Challenger:</span> Challenger dapat mengoreksi jika jawaban tidak menyebut alasan posisi p⁺.'
+            },
+            2: {
+                meta: 'Babak 2 • Perwakilan #2 (Kesiapan Menengah) • C2 (TP-1)',
+                q: '"Susunlah secara berurutan 4 fase gerak elektron atom Na berikut ini: (a) tidak stabil, (b) emisi / turun tingkat, (c) diam di tingkat dasar, (d) eksitasi / naik tingkat!"',
+                a: 'Urutan tepat: <strong>(c) diam di tingkat dasar → (d) eksitasi / naik tingkat → (a) tidak stabil → (b) emisi / turun tingkat</strong>.<br><span class="text-xs text-fuchsia-700 font-bold">Cek Challenger:</span> Challenger mendapat poin koreksi (+5) jika memperbaiki urutan yang terbalik.'
+            },
+            3: {
+                meta: 'Babak 3 • Perwakilan #3 (Kesiapan Lanjut) • C3–C4 (TP-1 & TP-2)',
+                q: '"Seorang teman berkata bahwa cahaya kuning (~589 nm) muncul saat elektron (e⁻) sedang menyerap panas dan melompat naik ke tingkat energi lebih tinggi. Benarkah pernyataan itu? Berikan alasan singkat!"',
+                a: '<strong>Salah.</strong> Saat naik (eksitasi), elektron justru <strong>menyerap energi panas</strong>. Cahaya kuning (~589 nm) baru dipancarkan saat elektron <strong>turun kembali ke tingkat dasar (emisi)</strong> sambil melepaskan selisih energi (ΔE) sebagai cahaya.'
+            }
+        };
+
+        function selectRound(r) {
+            activeRound = r;
+            stopRoundCountdown();
+            playTone(460 + r * 60, 0.09, 'sine', 0.06);
+
+            document.getElementById('round-meta').textContent = tournamentRounds[r].meta;
+            document.getElementById('round-question').textContent = tournamentRounds[r].q;
+            document.getElementById('round-answer-text').innerHTML = tournamentRounds[r].a;
+            document.getElementById('round-answer-box').classList.add('hidden');
+            document.getElementById('round-ans-btn-text').textContent = 'Tampilkan Kunci Jawaban';
+            document.getElementById('score-active-round-label').textContent = `Babak ${r} (#${r})`;
+            document.getElementById('round-timer-display').textContent = '00:15';
+            document.getElementById('round-timer-label').textContent = `Timer Babak ${r}`;
+
+            for (let i = 1; i <= 3; i++) {
+                const btn = document.getElementById(`btn-round-${i}`);
+                if (i === r) {
+                    btn.className = 'round-tab bg-gradient-to-r from-amber-400 to-yellow-400 text-slate-950 border-2 border-amber-500 font-extrabold text-xs sm:text-sm py-3 px-2 rounded-2xl shadow transition';
+                } else {
+                    btn.className = 'round-tab bg-slate-100 text-slate-700 hover:bg-slate-200 border-2 border-transparent font-bold text-xs sm:text-sm py-3 px-2 rounded-2xl transition';
+                }
+            }
+        }
+
+        function startRoundCountdown(sec, label) {
+            stopRoundCountdown();
+            let rem = sec;
+            document.getElementById('round-timer-label').textContent = label;
+            document.getElementById('round-timer-display').textContent = formatMMSS(rem);
+            playTone(680, 0.08, 'sine', 0.06);
+
+            roundTimerInterval = setInterval(() => {
+                rem--;
+                document.getElementById('round-timer-display').textContent = formatMMSS(Math.max(0, rem));
+                if (rem <= 3 && rem > 0) playTone(880, 0.06, 'sine', 0.05);
+                if (rem <= 0) {
+                    stopRoundCountdown();
+                    playTone(320, 0.3, 'sawtooth', 0.06);
+                    showToast(`⏱️ ${label} selesai!`, 'warn');
+                }
+            }, 1000);
+        }
+
+        function stopRoundCountdown() {
+            if (roundTimerInterval) {
+                clearInterval(roundTimerInterval);
+                roundTimerInterval = null;
+            }
+        }
+
+        function toggleRoundAnswer() {
+            playTone(540, 0.08, 'sine', 0.05);
+            const box = document.getElementById('round-answer-box');
+            const text = document.getElementById('round-ans-btn-text');
+            const isHidden = box.classList.contains('hidden');
+            box.classList.toggle('hidden', !isHidden);
+            text.textContent = isHidden ? 'Sembunyikan Kunci Jawaban' : 'Tampilkan Kunci Jawaban';
+        }
+
+        function toggleConclusion() {
+            const box = document.getElementById('classical-conclusion');
+            const text = document.getElementById('btn-concl-text');
+            const isHidden = box.classList.contains('hidden');
+            box.classList.toggle('hidden', !isHidden);
+            text.textContent = isHidden ? 'Sembunyikan' : 'Tampilkan Simpulan';
+            if (isHidden) playSuccessChord();
+        }
+
+        // Data Skor Rinci per Babak + Challenger
+        const teamData = {
+            A: { b1: 0, b2: 0, b3: 0, ch: 0 },
+            B: { b1: 0, b2: 0, b3: 0, ch: 0 },
+            C: { b1: 0, b2: 0, b3: 0, ch: 0 }
+        };
+
+        function addTeamScore(team, pts, isChallenger) {
+            playTone(isChallenger ? 780 : 600, 0.1, 'triangle', 0.07);
+            if (isChallenger) {
+                teamData[team].ch += pts;
+            } else {
+                teamData[team][`b${activeRound}`] += pts;
+            }
+            renderTeamScore(team);
+            showToast(`+${pts} poin untuk Tim ${team}${isChallenger ? ' (Bonus Challenger ⚡)' : ` (Babak ${activeRound})`}`, 'success');
+        }
+
+        function renderTeamScore(team) {
+            const d = teamData[team];
+            const total = d.b1 + d.b2 + d.b3 + d.ch;
+            document.getElementById(`score-${team}`).textContent = total;
+            document.getElementById(`${team}-b1`).textContent = d.b1;
+            document.getElementById(`${team}-b2`).textContent = d.b2;
+            document.getElementById(`${team}-b3`).textContent = d.b3;
+            document.getElementById(`${team}-ch`).textContent = d.ch;
+
+            const badge = document.getElementById(`badge-team-${team}`);
+            if (total >= 50) {
+                badge.textContent = '⭐ Super Team';
+                badge.className = 'text-[11px] font-extrabold bg-emerald-600 text-white px-2.5 py-0.5 rounded-full shadow-sm';
+            } else if (total >= 35) {
+                badge.textContent = '🔥 Great Team';
+                badge.className = 'text-[11px] font-extrabold bg-amber-500 text-slate-950 px-2.5 py-0.5 rounded-full shadow-sm';
+            } else {
+                badge.textContent = '👏 Good Team';
+                badge.className = 'text-[11px] font-extrabold bg-white border border-slate-300 text-slate-700 px-2.5 py-0.5 rounded-full';
+            }
+        }
+
+        function resetScores() {
+            ['A', 'B', 'C'].forEach(t => {
+                teamData[t] = { b1: 0, b2: 0, b3: 0, ch: 0 };
+                renderTeamScore(t);
+            });
+            showToast('Papan skor Mini TGT telah direset ke 0.', 'info');
+        }
+
+        function celebrateTeams() {
+            playSuccessChord();
+            setTimeout(() => playSuccessChord(), 280);
+            const colors = ['#facc15', '#38bdf8', '#f97316', '#10b981', '#e879f9', '#f43f5e'];
+            for (let i = 0; i < 48; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece rounded-sm';
+                piece.style.width = `${Math.random() * 8 + 6}px`;
+                piece.style.height = `${Math.random() * 10 + 6}px`;
+                piece.style.left = `${Math.random() * 100}vw`;
+                piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.animationDelay = `${Math.random() * 0.6}s`;
+                document.body.appendChild(piece);
+                setTimeout(() => piece.remove(), 3100);
+            }
+            const getTot = t => teamData[t].b1 + teamData[t].b2 + teamData[t].b3 + teamData[t].ch;
+            showToast(`🎉 Selamat untuk semua tim! A: ${getTot('A')} | B: ${getTot('B')} | C: ${getTot('C')}`, 'success');
+        }
+
+        /* =========================================================
+           10. PENUTUP: REFLEKSI DIRI & LAB MINI GOLONGAN IA (STEP 5)
+           ========================================================= */
+        function setThumbReflection(type) {
+            const box = document.getElementById('thumb-feedback');
+            box.classList.remove('hidden');
+            if (type === 'up') {
+                playSuccessChord();
+                box.className = 'mt-3 text-xs rounded-xl p-3 font-semibold bg-emerald-100 text-emerald-950 border border-emerald-300';
+                box.innerHTML = '👍 <strong>Luar biasa!</strong> Kamu siap menerapkan konsep eksitasi–emisi ke logam golongan IA pilihanmu untuk tugas rumah.';
+            } else if (type === 'mid') {
+                playTone(440, 0.12, 'sine', 0.06);
+                box.className = 'mt-3 text-xs rounded-xl p-3 font-semibold bg-amber-100 text-amber-950 border border-amber-300';
+                box.innerHTML = '👉 <strong>Tidak masalah!</strong> Coba putar kembali animasi <em>Langkah 1B: Tangga Energi Bohr</em> agar urutan 4 fasenya semakin mantap.';
+            } else {
+                playHintSound();
+                box.className = 'mt-3 text-xs rounded-xl p-3 font-semibold bg-rose-100 text-rose-950 border border-rose-300';
+                box.innerHTML = '👎 <strong>Jangan ragu bertanya!</strong> Mari tinjau ulang bersama guru atau teman setim untuk membedakan e⁻ (berpindah) dan p⁺ (diam di inti).';
+            }
+        }
+
+        function calcReflectionScore() {
+            const selects = document.querySelectorAll('.ref-select');
+            let sum = 0, filled = 0;
+            selects.forEach(s => {
+                const v = Number(s.value);
+                if (v > 0) { sum += v; filled++; }
+            });
+            const summary = document.getElementById('reflection-summary');
+            if (filled === 0) {
+                summary.classList.add('hidden');
+                return;
+            }
+            summary.classList.remove('hidden');
+            summary.innerHTML = `Skor Refleksi Diri: ${sum} / ${filled * 3} (${filled}/4 pernyataan terisi) — ${sum >= 10 ? 'Penguasaan mandiri sangat mantap! 🌟' : 'Terus semangat berlatih ya! 💪'}`;
+        }
+
+        // Data Mini-Lab Golongan IA (Lampiran 4B)
+        const iaMetals = {
+            Na: {
+                symbol: 'Natrium (Na, Z=11)',
+                role: 'Acuan Kelas (TGT)',
+                colorName: 'Kuning Terang',
+                lambda: 'Garis emisi utama ~589 nm',
+                note: 'Acuan utama yang dipelajari di kelas. Cahaya kuning muncul akibat transisi 3p → 3s pada elektron terluar Na.',
+                outer: '#f59e0b', mid: '#facc15', inner: '#fef9c3', glow: '#facc15', textCol: 'text-yellow-300'
+            },
+            Li: {
+                symbol: 'Litium (Li, Z=3)',
+                role: 'Pilihan Tugas Rumah 1',
+                colorName: 'Merah Tua (Crimson)',
+                lambda: 'Garis tampak utama ~670 nm',
+                note: 'Celah energi (ΔE) transisi elektron Li menghasilkan panjang gelombang lebih besar (~670 nm) dibandingkan Na (~589 nm), sehingga tampak merah tua.',
+                outer: '#dc2626', mid: '#ef4444', inner: '#fecaca', glow: '#ef4444', textCol: 'text-red-400'
+            },
+            K: {
+                symbol: 'Kalium (K, Z=19)',
+                role: 'Pilihan Tugas Rumah 2',
+                colorName: 'Ungu Muda (Lilac)',
+                lambda: 'Garis biru-ungu ~404 nm & merah tua/dekat IR ~766–769 nm',
+                note: 'Perpaduan garis emisi biru-ungu (~404 nm) dan merah tua menghasilkan warna nyala ungu muda (lilac) yang khas dan berbeda dari Na.',
+                outer: '#a855f7', mid: '#d8b4fe', inner: '#faf5ff', glow: '#c084fc', textCol: 'text-purple-300'
+            },
+            Rb: {
+                symbol: 'Rubidium (Rb, Z=37)',
+                role: 'Pilihan Tugas Rumah 3',
+                colorName: 'Merah-Ungu (Red-Violet)',
+                lambda: 'Garis biru-ungu ~420 nm & garis kuat merah tua ~780 nm',
+                note: 'Kombinasi pancaran garis ~420 nm dan ~780 nm saat elektron turun tingkat energi memberi nyala khas merah-ungu.',
+                outer: '#a21caf', mid: '#e879f9', inner: '#fdf4ff', glow: '#d946ef', textCol: 'text-fuchsia-300'
+            },
+            Cs: {
+                symbol: 'Sesium (Cs, Z=55)',
+                role: 'Pilihan Tugas Rumah 4',
+                colorName: 'Biru-Ungu (Blue-Violet)',
+                lambda: 'Garis biru tampak ~455 nm (garis terkuat dekat IR ~852 nm)',
+                note: 'Garis emisi biru tampak ~455 nm dominan terlihat oleh mata sebagai warna biru-ungu yang kontras dengan kuning Na.',
+                outer: '#4f46e5', mid: '#818cf8', inner: '#e0e7ff', glow: '#6366f1', textCol: 'text-indigo-300'
+            }
+        };
+
+        function selectIAMetal(el) {
+            playTone(580, 0.1, 'triangle', 0.06);
+            const m = iaMetals[el];
+            document.getElementById('ia-flame-outer').setAttribute('fill', m.outer);
+            document.getElementById('ia-flame-mid').setAttribute('fill', m.mid);
+            document.getElementById('ia-flame-inner').setAttribute('fill', m.inner);
+            document.getElementById('ia-glow').style.backgroundColor = m.glow;
+
+            const sym = document.getElementById('ia-symbol-label');
+            sym.textContent = m.symbol;
+            sym.className = `text-sm font-extrabold mt-1 relative z-10 ${m.textCol}`;
+
+            document.getElementById('ia-badge-role').textContent = m.role;
+            document.getElementById('ia-color-name').textContent = m.colorName;
+            document.getElementById('ia-color-name').className = m.textCol;
+            document.getElementById('ia-lambda').textContent = m.lambda;
+            document.getElementById('ia-note').textContent = m.note;
+
+            document.querySelectorAll('.ia-btn').forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-yellow-300', 'scale-105');
+            });
+            const activeBtn = document.getElementById(`ia-btn-${el}`);
+            activeBtn.classList.add('ring-2', 'ring-yellow-300', 'scale-105');
+        }
+
+        function toggleRubric() {
+            const panel = document.getElementById('rubric-panel');
+            const chev = document.getElementById('rubric-chevron');
+            panel.classList.toggle('hidden');
+            chev.classList.toggle('rotate-180');
+        }
+    </script>
+</body>
+</html>
